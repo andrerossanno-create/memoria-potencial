@@ -82,6 +82,19 @@ section{padding:26px 0;scroll-margin-top:60px}
 .steps{counter-reset:s;display:grid;gap:8px;margin:0;padding:0;list-style:none}
 .steps li{counter-increment:s;display:flex;gap:10px;align-items:flex-start}
 .steps li:before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
+.anat{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;align-items:start}
+.anatfig svg{width:100%;height:auto;display:block;border-radius:14px}
+.ap,.lbl{cursor:pointer;transition:opacity .25s}
+.anat.sel .ap{opacity:.28}.anat.sel .ap.hl{opacity:1}
+.ap.hl path{filter:drop-shadow(0 0 5px rgba(255,255,255,.9))}
+.probe{transition:transform .5s ease}
+.anatbtns{display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.anatbtns span{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.anatbtns button,.anatchips button{background:#fff;border:1px solid #c5d3e0;border-radius:20px;padding:5px 11px;cursor:pointer;font-size:13px;color:var(--ink)}
+.anatbtns button.on,.anatchips button.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:800}
+.anatchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.anatinfo h3{margin-top:4px}
+@media(max-width:640px){.anat{grid-template-columns:1fr}}
 .neck svg{width:100%;height:auto;display:block}
 .usfig{background:#05090d;border:1px solid #22384a;border-radius:14px;overflow:hidden;margin-bottom:12px;color:#d7e6f2}
 .ushead{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;font-family:var(--mono);font-size:10.5px;letter-spacing:1px;color:#9fd0e6;background:#0b1828}
@@ -234,7 +247,7 @@ footer .sign{font-size:30px}
   <div class="wrap">
     <span class="brand">Atlas Mental · Hemodinâmica</span>
     <div class="navlinks" id="navlinks">
-      <a href="#filosofia">Filosofia</a><a href="#aquisicao">Aquisição</a><a href="#monitor">Monitor</a><a href="#escada">Padrões a 45°</a><a href="#plr">PLR + VTI</a><a href="#palacio">Palácio</a><a href="#pegadinhas">Pegadinhas</a><a href="#casos">Casos</a><a href="#arena">Arena</a><a href="#flash">Flashcards</a><a href="#revisao">Revisão</a>
+      <a href="#filosofia">Filosofia</a><a href="#anatomia">Anatomia</a><a href="#aquisicao">Aquisição</a><a href="#monitor">Monitor</a><a href="#escada">Padrões a 45°</a><a href="#plr">PLR + VTI</a><a href="#palacio">Palácio</a><a href="#pegadinhas">Pegadinhas</a><a href="#casos">Casos</a><a href="#arena">Arena</a><a href="#flash">Flashcards</a><a href="#revisao">Revisão</a>
     </div>
     <button class="tog" id="reduz" aria-pressed="false" title="Reduzir movimento">◐ Movimento</button>
   </div>
@@ -246,6 +259,7 @@ footer .sign{font-size:30px}
   <h1>Doppler da veia <em>jugular interna</em></h1>
   <p class="impact">O átrio direito não tem janela, mas a jugular tem. Cada onda do fluxo jugular é o átrio direito falando: escute o ritmo antes de interpretar o volume.</p>
   <div class="hub">
+    <a href="#anatomia"><span class="n">00</span><b>Mapa do pescoço</b><small>ECM, Sedillot, VJI × carótida</small></a>
     <a href="#aquisicao"><span class="n">01</span><b>Como adquirir</b><small>45°, linear, Doppler pulsado</small></a>
     <a href="#monitor"><span class="n">02</span><b>Monitor sincronizado</b><small>ECG · pressão AD · fluxo</small></a>
     <a href="#escada"><span class="n">03</span><b>Padrões a 45°</b><small>verde · amarelo · vermelho</small></a>
@@ -274,6 +288,60 @@ footer .sign{font-size:30px}
     <div><b>N5</b>Intercalação: FA, IT, tamponamento</div>
     <div><b>N6</b>Mnemônico: SeXta e Dia de Yoga</div>
     <div><b>N7</b>Mesmo conceito em traçado, caso e questão</div>
+  </div>
+</section>
+
+<section id="anatomia">
+  <div class="sechead"><span class="num">00</span><h2>Antes do transdutor: o mapa do pescoço</h2><span class="ntag">N1 · N2 · N3</span></div>
+  <div class="card">
+    <p>Toque em cada estrutura. O que a tela de ultrassom mostra é este pescoço cortado na linha do transdutor.</p>
+    <div class="anat">
+      <div class="anatfig">
+        <svg viewBox="0 0 360 400" role="img" aria-label="Ilustração do lado direito do pescoço: esternocleidomastoideo com cabeças esternal e clavicular, triângulo de Sedillot, veia jugular interna sob o músculo e lateral à carótida, veia jugular externa superficial e clavícula">
+          <rect width="360" height="400" rx="14" fill="#0b1828"/>
+          <path d="M0 0 H360 V400 H0Z" fill="#e8c2a6"/>
+          <path d="M304 0 Q300 150 322 240 Q338 288 360 298 V0Z" fill="#d6a98c" opacity=".55"/><path d="M304 0 Q300 150 322 240 Q338 288 360 298" fill="none" stroke="#b98a6d" stroke-width="2"/>
+          <path d="M0 0 H360 V40 Q330 40 312 70 Q300 120 300 150 Q310 240 360 280 V400 H330 Q300 300 290 250 Q285 170 262 120 L240 118 Q150 132 40 100 L0 96Z" fill="#e2b89b" opacity=".5"/>
+          <path d="M40 100 Q150 132 236 118 L264 74" fill="none" stroke="#b98a6d" stroke-width="2.5"/>
+          <ellipse cx="282" cy="74" rx="15" ry="26" fill="#d9a888" stroke="#b98a6d" stroke-width="2"/>
+          <path d="M120 175 Q132 172 140 180" fill="none" stroke="#c99a7e" stroke-width="2"/>
+          <text x="96" y="168" fill="#8a5f47" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="9">cartilagem tireoide</text>
+
+          <g class="ap" data-k="acc"><path d="M118 334 Q146 262 166 196" fill="none" stroke="#d63a3a" stroke-width="7" stroke-linecap="round"/><path d="M166 196 Q170 160 176 132 M166 196 Q182 165 200 140" fill="none" stroke="#d63a3a" stroke-width="5" stroke-linecap="round"/></g>
+          <g class="ap" data-k="vji"><path d="M242 126 Q190 222 140 326" fill="none" stroke="#2f6fd6" stroke-width="11" stroke-linecap="round"/></g>
+
+          <g class="ap" data-k="ecm"><path d="M268 96 L294 110 Q250 170 206 240 Q190 280 184 322 L160 324 L152 272 L114 328 L86 330 Q120 280 150 240 Q205 160 268 96Z" fill="#b5544a" opacity=".55" stroke="#8e3a32" stroke-width="1.5"/>
+            <g stroke="#8e3a32" stroke-width=".8" opacity=".5"><path d="M276 104 L104 326"/><path d="M286 110 L172 322"/></g></g>
+          <g class="ap" data-k="sed"><path d="M152 274 L116 326 L160 323Z" fill="#ffd36b" fill-opacity=".25" stroke="#e0a100" stroke-width="2" stroke-dasharray="4 3"/></g>
+          <g class="ap" data-k="vje"><path d="M230 132 Q238 220 240 318" fill="none" stroke="#5f8fe0" stroke-width="5" stroke-linecap="round"/></g>
+          <g class="ap" data-k="clav"><path d="M78 340 Q200 318 352 300" fill="none" stroke="#f3e3d0" stroke-width="12" stroke-linecap="round"/><path d="M78 340 Q200 318 352 300" fill="none" stroke="#c9a98f" stroke-width="1.5"/><circle cx="66" cy="346" r="5" fill="#f3e3d0" stroke="#c9a98f"/></g>
+
+          <g id="probe" class="probe"><rect x="-30" y="-7" width="60" height="14" rx="5" fill="#0f2238" stroke="#59e5ce" stroke-width="2"/><rect x="-26" y="5" width="52" height="3" fill="#59e5ce"/></g>
+
+          <g font-family="Nunito, Trebuchet MS, Arial, sans-serif" font-weight="800" font-size="12.5">
+            <text x="242" y="150" fill="#173a7a" class="lbl" data-k="vje" font-size="11.5">V. jugular</text><text x="242" y="164" fill="#173a7a" class="lbl" data-k="vje" font-size="11.5">externa</text>
+            <text x="16" y="250" fill="#1f4fa8" class="lbl" data-k="vji">V. jugular interna</text>
+            <line x1="100" y1="254" x2="178" y2="262" stroke="#1f4fa8" stroke-width="1.2"/>
+            <text x="190" y="112" fill="#a32020" class="lbl" data-k="acc">A. carótida</text>
+            <line x1="188" y1="116" x2="178" y2="140" stroke="#a32020" stroke-width="1.2"/>
+            <text x="236" y="214" fill="#7a2a22" class="lbl" data-k="ecm">ECM</text>
+            <text x="174" y="364" fill="#7a5800" class="lbl" data-k="sed">Triângulo de Sedillot</text>
+            <line x1="172" y1="356" x2="140" y2="312" stroke="#7a5800" stroke-width="1.2"/>
+            <text x="270" y="336" fill="#6b5240" class="lbl" data-k="clav">Clavícula</text>
+          </g>
+        </svg>
+        <div class="anatbtns"><span>Transdutor</span><button type="button" class="on" data-o="t">transversal</button><button type="button" data-o="l">longitudinal</button></div>
+      </div>
+      <div class="anatinfo">
+        <div class="anatchips" id="anatChips"></div>
+        <h3 id="anTitle"></h3>
+        <p id="anText"></p>
+        <div class="safe" id="anUs"></div>
+        <button type="button" class="btn" id="anGo" style="margin-top:10px">Ver na tela de ultrassom ▸</button>
+      </div>
+    </div>
+    <div class="mental">O ECM é um "V" deitado sobre o pescoço. Entre as duas pernas do V e a clavícula fica o triângulo de Sedillot. Logo abaixo dele, a VJI é superficial e a carótida fica do lado de dentro.</div>
+    <div class="synth">Transdutor no ápice do triângulo de Sedillot, em corte transversal: VJI lateral e mais superficial, carótida medial.</div>
   </div>
 </section>
 
@@ -307,16 +375,16 @@ footer .sign{font-size:30px}
             <rect x="0" y="0" width="320" height="6" fill="#d9e2ea" opacity=".85"/>
             <path d="M0 30 Q160 18 320 34 L320 58 Q160 50 0 60Z" fill="#fff" opacity=".13"/>
             <g stroke="#fff" opacity=".18"><path d="M10 40 Q160 30 310 44"/><path d="M10 48 Q160 38 310 50"/></g>
-            <text x="300" y="47" text-anchor="end" fill="#d0dbe4" font-family="IBM Plex Mono" font-size="10">ECM</text>
+            <text x="300" y="47" text-anchor="end" fill="#d0dbe4" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="10">ECM</text>
             <g id="ijvT" class="ijvT">
               <ellipse cx="112" cy="98" rx="50" ry="27" fill="#030405"/>
               <ellipse cx="112" cy="98" rx="50" ry="27" fill="none" stroke="#9aa7b2" stroke-width="1.2"/>
             </g>
             <circle cx="214" cy="116" r="23" fill="#030405" stroke="#f1f5f8" stroke-width="3"/>
-            <text x="112" y="102" text-anchor="middle" fill="#7fb8ff" font-family="Nunito" font-weight="900" font-size="15" id="ijvLabel">VJI</text>
-            <text x="214" y="120" text-anchor="middle" fill="#ff8f8f" font-family="Nunito" font-weight="900" font-size="13">ACC</text>
-            <text x="10" y="180" fill="#9fb6c6" font-family="IBM Plex Mono" font-size="10">◂ lateral</text>
-            <text x="310" y="180" text-anchor="end" fill="#9fb6c6" font-family="IBM Plex Mono" font-size="10">medial ▸</text>
+            <text x="112" y="102" text-anchor="middle" fill="#7fb8ff" font-family="Nunito, Trebuchet MS, Arial, sans-serif" font-weight="900" font-size="15" id="ijvLabel">VJI</text>
+            <text x="214" y="120" text-anchor="middle" fill="#ff8f8f" font-family="Nunito, Trebuchet MS, Arial, sans-serif" font-weight="900" font-size="13">ACC</text>
+            <text x="10" y="180" fill="#9fb6c6" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="10">◂ lateral</text>
+            <text x="310" y="180" text-anchor="end" fill="#9fb6c6" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="10">medial ▸</text>
           </svg>
           <div class="usbar"><button type="button" class="usbtn" id="compBtn">Comprimir com o transdutor</button><span id="compMsg">Veia oval, lateral e mais superficial; artéria redonda, de parede espessa.</span></div>
         </div>
@@ -331,17 +399,17 @@ footer .sign{font-size:30px}
             <path d="M0 44 Q80 40 160 43 T320 42 L320 92 Q240 95 160 92 T0 94Z" fill="#030405"/>
             <path d="M0 44 Q80 40 160 43 T320 42" fill="none" stroke="#b7c3cc" stroke-width="1.6"/>
             <path d="M0 94 Q80 96 160 92 T320 92" fill="none" stroke="#b7c3cc" stroke-width="1.6"/>
-            <text x="12" y="74" fill="#7fb8ff" font-family="Nunito" font-weight="900" font-size="14">VJI</text>
-            <text x="308" y="112" text-anchor="end" fill="#9fb6c6" font-family="IBM Plex Mono" font-size="9.5">fluxo → ao coração</text>
+            <text x="12" y="74" fill="#7fb8ff" font-family="Nunito, Trebuchet MS, Arial, sans-serif" font-weight="900" font-size="14">VJI</text>
+            <text x="308" y="112" text-anchor="end" fill="#9fb6c6" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="9.5">fluxo → ao coração</text>
             <line id="cursor" x1="236" y1="6" x2="170" y2="68" stroke="#ffd36b" stroke-width="1.4" stroke-dasharray="4 3"/>
             <g id="gate" stroke="#ffd36b" stroke-width="3" stroke-linecap="round"><line id="g1" x1="0" y1="0" x2="0" y2="0"/><line id="g2" x1="0" y1="0" x2="0" y2="0"/></g>
-            <text x="246" y="20" fill="#ffd36b" font-family="IBM Plex Mono" font-size="10">θ ≤ 60°</text>
+            <text x="246" y="20" fill="#ffd36b" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="10">θ ≤ 60°</text>
             <rect x="0" y="122" width="320" height="128" fill="#020406"/>
             <path id="usEcg" fill="none" stroke="#75e9bc" stroke-width="1.3"/>
             <line x1="8" y1="200" x2="312" y2="200" stroke="#7f8e99" stroke-width="1"/>
             <path id="usSpec" fill="rgba(255,211,107,.35)" stroke="#ffd36b" stroke-width="1.4"/>
-            <g id="usLabels" font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#ffd36b" text-anchor="middle"></g>
-            <text x="8" y="246" fill="#9fb6c6" font-family="IBM Plex Mono" font-size="9.5">↑ em direção ao coração · ↓ retrógrado</text>
+            <g id="usLabels" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#ffd36b" text-anchor="middle"></g>
+            <text x="8" y="246" fill="#9fb6c6" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="9.5">↑ em direção ao coração · ↓ retrógrado</text>
           </svg>
           <div class="usctl">
             <div class="seg" data-k="gate"><span>Volume</span><button type="button" data-v="centro" class="on">no centro</button><button type="button" data-v="parede">na parede</button></div>
@@ -614,6 +682,26 @@ $('compBtn').onclick=()=>{const c=$('ijvT').classList.toggle('comp');$('ijvLabel
   $('compBtn').textContent=c?'Soltar a compressão':'Comprimir com o transdutor';
   $('compMsg').textContent=c?'A VJI colapsa com pressão leve; a carótida continua redonda e pulsátil. É assim que você confirma qual é a veia.':'Veia oval, lateral e mais superficial; artéria redonda, de parede espessa.'};
 
+/* ---------- ANATOMIA ---------- */
+const ANAT={
+ vji:{n:'Veia jugular interna',t:'Desce do ângulo da mandíbula até o triângulo de Sedillot, por baixo do ECM e lateral à carótida. Segue em linha quase reta com a veia cava superior e o átrio direito, por isso transmite bem as ondas do AD. É a veia avaliada no Doppler.',u:'No corte transversal: estrutura oval, anecoica, lateral e mais superficial que a carótida. Colapsa com pressão leve do transdutor.',go:'a'},
+ acc:{n:'Artéria carótida comum',t:'Corre medial à VJI, sob a borda anterior do ECM, e se bifurca perto da borda superior da cartilagem tireoide.',u:'No corte transversal: círculo de parede espessa e brilhante, pulsátil, que não colapsa. É a referência para achar a veia ao lado.',go:'a'},
+ ecm:{n:'Esternocleidomastoideo (ECM)',t:'Sai do mastoide e se divide em duas cabeças: esternal (medial) e clavicular (lateral). A VJI corre por baixo dele em quase todo o trajeto.',u:'Na tela: faixa de músculo no topo da imagem, acima da veia. Serve de janela acústica.',go:'a'},
+ sed:{n:'Triângulo de Sedillot',t:'Formado pela cabeça esternal, pela cabeça clavicular do ECM e pela clavícula. Sob ele a VJI fica superficial, sem músculo por cima. É referência clássica para o acesso venoso central.',u:'Ponto prático para apoiar o transdutor: no ápice do triângulo, primeiro transversal para identificar, depois longitudinal para o Doppler.',go:'a'},
+ vje:{n:'Veia jugular externa',t:'Superficial: cruza o ECM obliquamente, do ângulo da mandíbula até perto do meio da clavícula. É a que se vê a olho nu.',u:'Não é a veia do Doppler: tem válvulas, trajeto tortuoso e pode ser comprimida pela fáscia. Para estimar a pressão venosa, use a interna.',go:null},
+ clav:{n:'Clavícula e fúrcula esternal',t:'Formam a base do triângulo. Logo atrás da clavícula, a VJI se une à subclávia para formar a braquiocefálica.',u:'Muito perto da clavícula o espaço para o transdutor fica curto: suba um pouco, para o ápice do triângulo.',go:null}};
+let anatK='sed',probeO='t';
+function anatShow(k){anatK=k;const a=ANAT[k];document.querySelector('.anat').classList.add('sel');
+  document.querySelectorAll('.anat .ap').forEach(function(g){g.classList.toggle('hl',g.dataset.k===k)});
+  document.querySelectorAll('#anatChips button').forEach(function(b){b.classList.toggle('on',b.dataset.k===k)});
+  $('anTitle').textContent=a.n;$('anText').textContent=a.t;$('anUs').textContent=a.u;$('anGo').style.display=a.go?'inline-block':'none'}
+function probeSet(o){probeO=o;$('probe').setAttribute('transform','translate(150 288) rotate('+(o==='t'?27:117)+')');
+  document.querySelectorAll('.anatbtns button').forEach(function(b){b.classList.toggle('on',b.dataset.o===o)})}
+Object.keys(ANAT).forEach(function(k){const b=document.createElement('button');b.type='button';b.dataset.k=k;b.textContent=ANAT[k].n.split(' (')[0];b.onclick=function(){anatShow(k)};$('anatChips').appendChild(b)});
+document.querySelectorAll('.anat .ap, .anat .lbl').forEach(function(el){el.addEventListener('click',function(){anatShow(el.dataset.k)})});
+document.querySelectorAll('.anatbtns button').forEach(function(b){b.onclick=function(){probeSet(b.dataset.o)}});
+$('anGo').onclick=function(){const el=document.querySelectorAll('.usfig')[probeO==='t'?0:1];if(el&&el.scrollIntoView)el.scrollIntoView({behavior:document.body.classList.contains('reduz')?'auto':'smooth',block:'center'})};
+
 /* ---------- MINIATURAS ---------- */
 function mini(c,i){const ctx=c.getContext&&c.getContext('2d');if(!ctx)return;const w=c.width,h=c.height;ctx.clearRect(0,0,w,h);const b=h*.68;
   ctx.strokeStyle='#486272';ctx.beginPath();ctx.moveTo(0,b);ctx.lineTo(w,b);ctx.stroke();
@@ -846,7 +934,7 @@ function renderSpaced(){const box=$('spaced');box.innerHTML='';Object.entries(SP
 $('resetSpaced').onclick=()=>{store.spaced={};save();renderSpaced();prog()};
 
 /* ---------- PROGRESSO / NAV ---------- */
-const SECS=['filosofia','aquisicao','monitor','escada','plr','palacio','pegadinhas','casos','arena','flash','revisao'];
+const SECS=['filosofia','anatomia','aquisicao','monitor','escada','plr','palacio','pegadinhas','casos','arena','flash','revisao'];
 function prog(){const seen=SECS.filter(s=>store.seen[s]).length/SECS.length;const q=Object.keys(store.quiz).length/QUIZ.length;
   const sp=Object.values(store.spaced).filter(Boolean).length/9;const pct=Math.round((seen*.4+q*.4+sp*.2)*100);$('progbar').style.width=pct+'%'}
 if(window.IntersectionObserver){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const id=e.target.id;if(!store.seen[id]){store.seen[id]=true;save();prog()}
@@ -856,7 +944,7 @@ function setReduz(on){document.body.classList.toggle('reduz',on);$('reduz').setA
 $('reduz').onclick=()=>setReduz(!document.body.classList.contains('reduz'));
 
 /* ---------- INIT ---------- */
-[acqDraw,renderCases,renderQuiz,renderFlash,renderSpaced,plr,fit,function(){select(2)}].forEach(function(f){try{f()}catch(err){if(window.console)console.error(err)}});
+[function(){probeSet('t');anatShow('sed')},acqDraw,renderCases,renderQuiz,renderFlash,renderSpaced,plr,fit,function(){select(2)}].forEach(function(f){try{f()}catch(err){if(window.console)console.error(err)}});
 if(store.reduz)setReduz(true);
 updatePlay();prog();requestAnimationFrame(tick);requestAnimationFrame(acqTick);
 </script>
