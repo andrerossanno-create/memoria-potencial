@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atlas Mental | Doppler da veia jugular interna</title>
+<meta name="author" content="Dr. André Rossanno">
+<meta name="copyright" content="© 2026 Dr. André Rossanno — CC BY-NC-ND 4.0 — uso comercial proibido">
+<meta name="description" content="Simulador interativo do Doppler da veia jugular interna: ECG, pressão atrial direita e fluxo sincronizados, padrões a 45°, elevação passiva das pernas com VTI, casos e questões.">
+<!-- Atlas Mental · memoriapotencial.com.br
+     © 2026 Dr. André Rossanno. Licença CC BY-NC-ND 4.0: atribuição obrigatória, uso comercial proibido, sem obras derivadas.
+     Cópia ou revenda deste material sem autorização viola a licença. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0a1628;--navy2:#10233b;--navy3:#183354;--card:#f6f9fc;--card2:#ffffff;--ink:#14243a;--muted:#5b6b80;--line:#dbe4ee;
+  --teal:#0f9e94;--teal-l:#59e5ce;--gold:#c98d00;--gold-l:#ffd36b;--mag:#d81e5b;
+  --red:#cf3d3d;--red-s:#fdecec;--green:#23905a;--green-s:#e7f6ee;--amber:#b98500;--amber-s:#fff6dc;--blue:#1282A2;--blue-s:#e6f3f7;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;--sans:'Nunito','Trebuchet MS',Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at top right,#173a5c 0,transparent 55%),var(--navy);color:#eaf3fa;font:16px/1.55 var(--sans)}
+body.reduz *{transition:none!important;animation:none!important}
+body.reduz{scroll-behavior:auto}
+a{color:inherit}
+button,select,input{font:inherit}
+.wrap{max-width:1180px;margin:auto;padding:0 18px}
+/* NAV */
+nav.top{position:sticky;top:0;z-index:50;background:rgba(10,22,40,.92);backdrop-filter:blur(8px);border-bottom:1px solid #22405f}
+nav.top .wrap{display:flex;align-items:center;gap:14px;height:54px}
+.brand{font-family:var(--mono);font-size:12px;letter-spacing:1.6px;color:var(--teal-l);white-space:nowrap;text-transform:uppercase;font-weight:600}
+.navlinks{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+.navlinks::-webkit-scrollbar{display:none}
+.navlinks a{font-size:13px;color:#bcd0e0;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap;font-weight:700}
+.navlinks a:hover,.navlinks a.on{background:#183354;color:#fff}
+.tog{font-size:12px;background:#183354;border:1px solid #2d4f74;color:#d7e6f2;border-radius:8px;padding:6px 9px;cursor:pointer;white-space:nowrap}
+.tog[aria-pressed=true]{border-color:var(--teal-l);color:var(--teal-l)}
+.progress{height:3px;background:#173351}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal-l),var(--gold-l));transition:width .3s}
+/* HERO */
+.hero{padding:46px 0 26px}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--teal-l);font-weight:600}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.05;letter-spacing:-1px;margin:10px 0 12px;font-weight:900}
+h1 em{font-style:normal;color:var(--gold-l)}
+.impact{font-size:clamp(17px,2.2vw,21px);color:#cfe0ec;max-width:760px;margin:0 0 22px}
+.hub{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.hub a{display:block;text-decoration:none;background:var(--navy2);border:1px solid #24466a;border-radius:14px;padding:12px;transition:.2s}
+.hub a:hover{border-color:var(--teal-l);transform:translateY(-2px)}
+.hub b{display:block;font-size:14px}.hub small{color:#9db4c7;font-size:12px}
+.hub .n{font-family:var(--mono);font-size:11px;color:var(--gold-l)}
+/* SECTIONS */
+section{padding:26px 0;scroll-margin-top:60px}
+.sechead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.sechead .num{font-family:var(--mono);font-size:13px;color:var(--gold-l);font-weight:600}
+.sechead h2{margin:0;font-size:clamp(22px,3vw,30px);font-weight:900;letter-spacing:-.4px}
+.ntag{font-family:var(--mono);font-size:11px;padding:3px 8px;border-radius:20px;border:1px solid #3a6488;color:#9fd0e6}
+.card{background:var(--card);color:var(--ink);border-radius:18px;padding:20px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.card h3{margin:0 0 8px;font-size:18px;font-weight:800}
+.card p{margin:0 0 10px}
+.card .muted{color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.synth{margin-top:12px;font-weight:800;padding:10px 14px;border-radius:10px;background:var(--blue-s);color:#0b4c61;border-left:4px solid var(--blue)}
+.synth:before{content:"Síntese · ";font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:1px}
+.mental{background:#f2eefb00;border:1px dashed #9bb7cc;border-radius:12px;padding:12px 14px;margin:10px 0;color:#24415e}
+.mental:before{content:"Imagem mental";display:block;font-family:var(--mono);font-size:11px;letter-spacing:1px;color:var(--blue);margin-bottom:3px;font-weight:600}
+.trap{background:var(--amber-s);border-left:4px solid var(--amber);border-radius:10px;padding:11px 14px;color:#5c4300}
+.trap b{color:#7a5800}
+.danger{background:var(--red-s);border-left:4px solid var(--red);border-radius:10px;padding:11px 14px;color:#6b1d1d}
+.safe{background:var(--green-s);border-left:4px solid var(--green);border-radius:10px;padding:11px 14px;color:#164d31}
+/* FILOSOFIA */
+.filo{background:linear-gradient(135deg,#10233b,#0d1c31);border:1px solid #284a6d;border-radius:20px;padding:26px 28px;color:#dbe8f2}
+.filo p{font-size:18px;margin:0 0 12px;max-width:820px}
+.sign{font-family:'Dancing Script',cursive;font-size:28px;color:var(--gold-l);margin-top:6px}
+/* N1-N7 */
+.nstrip{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:14px}
+.nstrip div{background:var(--navy2);border:1px solid #24466a;border-radius:12px;padding:10px;font-size:12.5px;color:#c4d6e4}
+.nstrip b{font-family:var(--mono);color:var(--teal-l);display:block;font-size:13px}
+/* AQUISICAO */
+.steps{counter-reset:s;display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.steps li{counter-increment:s;display:flex;gap:10px;align-items:flex-start}
+.steps li:before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
+.neck svg{width:100%;height:auto;display:block}
+.usfig{background:#05090d;border:1px solid #22384a;border-radius:14px;overflow:hidden;margin-bottom:12px;color:#d7e6f2}
+.ushead{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;font-family:var(--mono);font-size:10.5px;letter-spacing:1px;color:#9fd0e6;background:#0b1828}
+.usbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 12px;font-size:13px;color:#c4d6e4}
+.usbtn{background:var(--teal-l);color:#082824;border:0;border-radius:9px;padding:7px 11px;font-weight:800;cursor:pointer;font-size:13px}
+.usbar span{flex:1;min-width:160px}
+.ijvT{transform-box:fill-box;transform-origin:center;transition:transform .5s ease}
+.ijvT.comp{transform:scaleY(.1)}
+.usctl{display:grid;gap:6px;padding:10px 12px 4px}
+.seg{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.seg span{font-family:var(--mono);font-size:11px;color:#9fb6c6;width:58px}
+.seg button{background:#122638;border:1px solid #2d4f74;color:#d7e6f2;border-radius:20px;padding:5px 11px;font-size:13px;cursor:pointer}
+.seg button.on{background:var(--teal-l);border-color:var(--teal-l);color:#082824;font-weight:800}
+.usmsg{margin:8px 12px 12px;padding:9px 12px;border-radius:10px;font-size:13.5px}
+.usmsg.ok{background:#12392c;color:#bff0d6;border-left:4px solid #4fd18b}
+.usmsg.bad{background:#3d1a1d;color:#ffd0d0;border-left:4px solid #ff7a7a}
+/* MONITOR */
+.sim{display:grid;grid-template-columns:236px minmax(0,1fr);gap:14px}
+.side{background:var(--navy2);border:1px solid #24466a;border-radius:16px;padding:12px}
+.side h3{margin:2px 0 10px;font-size:15px}
+.patterns{display:grid;gap:7px}
+.pattern{display:flex;align-items:center;gap:10px;text-align:left;background:#0b1828;border:1px solid #284257;border-radius:11px;padding:8px;color:#d6e6ef;width:100%;cursor:pointer}
+.pattern.active{border-color:var(--teal-l);background:#123a3c;color:#fff;box-shadow:inset 3px 0 var(--teal-l)}
+.pattern canvas{width:58px;height:26px;flex:none}
+.pattern b{font-size:13px;display:block}.pattern small{font-size:11px;color:#9fb6c6}
+.pattern i{font-style:normal;width:8px;height:8px;border-radius:50%;flex:none}
+.monitor{background:#06111c;border:1px solid #33506a;border-radius:16px;overflow:hidden;min-width:0}
+.mhead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;border-bottom:1px solid #1d3547}
+.mhead h3{margin:0;font-size:19px}
+.live{font-family:var(--mono);font-size:12px;color:var(--teal-l);display:flex;align-items:center;gap:7px;white-space:nowrap}
+.live:before{content:"";width:7px;height:7px;background:var(--teal-l);border-radius:50%;box-shadow:0 0 10px var(--teal-l)}
+#wave{display:block;width:100%;height:420px;touch-action:none;outline:none}
+#wave:focus-visible{box-shadow:inset 0 0 0 2px var(--teal-l)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;padding:4px 16px 10px;font-size:12px;color:#c0d2dd}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.controls{display:flex;flex-wrap:wrap;gap:9px;padding:11px 14px;border-top:1px solid #1d3547;align-items:center}
+.controls button,.controls select{color:#eff9ff;background:#183245;border:1px solid #385667;border-radius:9px;padding:7px 11px;cursor:pointer;font-size:14px}
+.controls button:hover,.controls select:hover{border-color:var(--teal-l)}
+.controls label{font-size:12px;color:#a8bdcc;display:flex;align-items:center;gap:6px}
+.primary{background:var(--teal-l)!important;color:#082824!important;font-weight:800;border:0!important;min-width:96px}
+input[type=range]{accent-color:var(--teal-l);cursor:pointer}
+.range{flex:1;min-width:150px}.range input{width:100%}
+.phasebar{display:flex;gap:6px;flex-wrap:wrap}
+.phasebar button{font-family:var(--mono);font-size:12px;padding:6px 9px;background:#fff;border:1px solid var(--line);border-radius:8px;cursor:pointer;color:var(--ink)}
+.phasebar button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.phasebox{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.phasebox h4{margin:0 0 4px;color:var(--blue);font-size:15px}
+.phasebox p{margin:0}
+.interp .main{font-size:18px;font-weight:800;margin:6px 0}
+.badge{font-family:var(--mono);font-size:11px;padding:3px 8px;border-radius:20px;font-weight:600}
+.b-green{background:var(--green-s);color:var(--green)}.b-amber{background:var(--amber-s);color:var(--amber)}.b-red{background:var(--red-s);color:var(--red)}
+/* ESCADA 45 */
+.bands{display:grid;gap:10px}
+.band{display:grid;grid-template-columns:200px 1fr;gap:12px;align-items:center;border-radius:14px;padding:12px;border:1px solid}
+.band.g{background:var(--green-s);border-color:#b7e2c9}.band.y{background:var(--amber-s);border-color:#f0dc9b}.band.r{background:var(--red-s);border-color:#f2c0c0}
+.band h4{margin:0;font-size:15px}
+.band .chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 10px;cursor:pointer;font-weight:700;font-size:14px;color:var(--ink);display:flex;align-items:center;gap:8px}
+.chip canvas{width:54px;height:24px;background:#0b1828;border-radius:5px}
+.chip:hover{border-color:var(--blue)}
+/* PLR */
+.plrsteps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.plrsteps div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.plrsteps b{font-family:var(--mono);color:var(--blue)}
+.calc{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-bottom:12px}
+.calc label{display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--muted)}
+.calc input,.calc select{padding:8px 10px;border:1px solid #c5d3e0;border-radius:9px;background:#fff;color:var(--ink);min-width:110px}
+.delta{font-family:var(--mono);font-size:22px;font-weight:600}
+.matrix{display:grid;grid-template-columns:140px 1fr 1fr;gap:6px;font-size:14px}
+.matrix>div{border-radius:10px;padding:10px;border:2px solid transparent;transition:.25s}
+.matrix .h{background:#e9eff5;font-weight:800;text-align:center}
+.matrix .rowh{background:#e9eff5;font-weight:700;font-size:13px}
+.mx{background:#fff;border-color:var(--line)!important;opacity:.55}
+.mx b{display:block}
+.mx.hit{opacity:1;transform:scale(1.02);box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.mx.q0.hit{border-color:var(--green)!important;background:var(--green-s)}
+.mx.q1.hit{border-color:var(--amber)!important;background:var(--amber-s)}
+.mx.q2.hit{border-color:var(--blue)!important;background:var(--blue-s)}
+.mx.q3.hit{border-color:var(--red)!important;background:var(--red-s)}
+.plrhead{display:grid;grid-template-columns:140px 1fr 1fr;gap:6px;margin-bottom:6px}
+.plrhead div{text-align:center;font-weight:800;border-radius:10px;padding:8px}
+/* PALACIO */
+.house{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.room{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;text-align:left;color:var(--ink);transition:.2s}
+.room:hover,.room.open{border-color:var(--blue);box-shadow:0 6px 16px rgba(18,130,162,.15)}
+.room .rn{font-family:var(--mono);font-size:11px;color:var(--blue)}
+.room b{display:block;font-size:16px;margin:2px 0}
+.room .scene{display:none;margin-top:8px;font-size:14.5px}
+.room.open .scene{display:block}
+.room .go{margin-top:8px;font-size:13px;background:var(--blue);color:#fff;border:0;border-radius:8px;padding:6px 10px;cursor:pointer}
+.mnemo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.mnemo div{border-radius:14px;padding:16px;text-align:center}
+.mnemo .big{font-size:44px;font-weight:900;line-height:1}
+/* PEGADINHAS */
+.traps{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.traps .trap{border-radius:12px}
+.traps .trap span{font-family:var(--mono);font-size:11px;letter-spacing:1px;display:block;color:#8a6a00}
+/* CASOS / QUIZ */
+.qcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;color:var(--ink)}
+.qcard .tag{font-family:var(--mono);font-size:11px;color:var(--blue);letter-spacing:1px}
+.qcard .story{margin:6px 0 10px}
+.qcard .q{font-weight:800;margin-bottom:8px}
+.opts{display:grid;gap:7px}
+.opts button{text-align:left;background:#f5f8fb;border:1px solid #cfdbe6;border-radius:10px;padding:9px 12px;cursor:pointer;color:var(--ink)}
+.opts button:hover{border-color:var(--blue)}
+.opts button.correct{background:var(--green-s);border-color:var(--green);font-weight:700}
+.opts button.wrong{background:var(--red-s);border-color:var(--red)}
+.opts button:disabled{cursor:default}
+.fb{margin-top:10px;font-size:14.5px;display:none;padding:10px 12px;border-radius:10px}
+.fb.show{display:block}
+.fb.ok{background:var(--green-s);color:#164d31}.fb.no{background:var(--red-s);color:#6b1d1d}
+.qactions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:9px;padding:8px 12px;cursor:pointer;font-weight:700;font-size:14px}
+.btn.ghost{background:#fff;color:var(--blue);border:1px solid var(--blue)}
+.counter{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.stat{background:var(--navy2);border:1px solid #24466a;border-radius:12px;padding:10px 14px;color:#dbe8f2}
+.stat b{font-family:var(--mono);font-size:20px;color:var(--gold-l);display:block}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.filters button{background:var(--navy2);border:1px solid #2b4d70;color:#cfe0ec;border-radius:20px;padding:6px 12px;cursor:pointer;font-size:13px}
+.filters button.on{background:var(--teal-l);color:#082824;border-color:var(--teal-l);font-weight:800}
+/* FLASH */
+.mfc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.mfc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--ink);border-top:4px solid var(--blue)}
+.mfc .t{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.mfc .fq{font-weight:800;margin:4px 0 6px}
+.mfc .fa{color:#24415e;font-size:14.5px}
+.mfc.pg{border-top-color:var(--amber)}
+/* REVISAO */
+.r60 ol{margin:0;padding-left:22px}.r60 li{margin:6px 0}
+.timer{font-family:var(--mono);font-size:30px;color:var(--blue);font-weight:600}
+.spaced{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.spaced h4{margin:0 0 8px}
+.spaced label{display:flex;gap:8px;align-items:flex-start;margin:7px 0;font-size:14.5px;cursor:pointer}
+.spaced input{margin-top:4px;accent-color:var(--green)}
+.limits{font-size:14px}
+.refs a{color:var(--blue);word-break:break-word}
+footer{padding:30px 0 50px;color:#9db4c7;font-size:13px;text-align:center}
+footer .sign{font-size:30px}
+@media(max-width:860px){.sim{grid-template-columns:1fr}.patterns{grid-template-columns:repeat(2,minmax(0,1fr))}.nstrip{grid-template-columns:repeat(2,1fr)}.grid3,.house{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){
+  .wrap{padding:0 12px}.grid2,.grid3,.house,.traps,.mnemo,.spaced,.phasebox,.plrsteps{grid-template-columns:1fr}
+  .band{grid-template-columns:1fr}.card{padding:15px}#wave{height:380px}
+  .matrix,.plrhead{grid-template-columns:86px 1fr 1fr;font-size:12.5px}.matrix>div{padding:7px}
+  .brand{display:none}.pattern canvas{width:42px}.filo{padding:20px}.filo p{font-size:16.5px}
+}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Navegação do módulo">
+  <div class="wrap">
+    <span class="brand">Atlas Mental · Hemodinâmica</span>
+    <div class="navlinks" id="navlinks">
+      <a href="#filosofia">Filosofia</a><a href="#aquisicao">Aquisição</a><a href="#monitor">Monitor</a><a href="#escada">Padrões a 45°</a><a href="#plr">PLR + VTI</a><a href="#palacio">Palácio</a><a href="#pegadinhas">Pegadinhas</a><a href="#casos">Casos</a><a href="#arena">Arena</a><a href="#flash">Flashcards</a><a href="#revisao">Revisão</a>
+    </div>
+    <button class="tog" id="reduz" aria-pressed="false" title="Reduzir movimento">◐ Movimento</button>
+  </div>
+  <div class="progress"><i id="progbar"></i></div>
+</nav>
+
+<header class="hero wrap" id="inicio">
+  <div class="kicker">Atlas de hemodinâmica · POCUS venoso</div>
+  <h1>Doppler da veia <em>jugular interna</em></h1>
+  <p class="impact">O átrio direito não tem janela, mas a jugular tem. Cada onda do fluxo jugular é o átrio direito falando: escute o ritmo antes de interpretar o volume.</p>
+  <div class="hub">
+    <a href="#aquisicao"><span class="n">01</span><b>Como adquirir</b><small>45°, linear, Doppler pulsado</small></a>
+    <a href="#monitor"><span class="n">02</span><b>Monitor sincronizado</b><small>ECG · pressão AD · fluxo</small></a>
+    <a href="#escada"><span class="n">03</span><b>Padrões a 45°</b><small>verde · amarelo · vermelho</small></a>
+    <a href="#plr"><span class="n">04</span><b>PLR + VTI</b><small>responsividade e tolerância</small></a>
+    <a href="#palacio"><span class="n">05</span><b>Casa do Átrio Direito</b><small>palácio da memória</small></a>
+    <a href="#casos"><span class="n">06</span><b>O paciente chegou…</b><small>6 casos de decisão</small></a>
+    <a href="#arena"><span class="n">07</span><b>Arena</b><small>14 questões comentadas</small></a>
+    <a href="#revisao"><span class="n">08</span><b>Revisão de 60 s</b><small>e revisão espaçada</small></a>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="filosofia">
+  <div class="filo">
+    <div class="kicker" style="margin-bottom:10px">Filosofia</div>
+    <p>A jugular não mede a volemia. Ela mostra quanto da pressão do átrio direito chega ao pescoço. Essa é a diferença entre ver um número e ler uma fisiologia.</p>
+    <p>Antes de perguntar se o paciente precisa de volume, pergunte se o coração direito consegue recebê-lo. O Doppler jugular não responde sozinho, mas faz a pergunta certa.</p>
+    <div class="sign">— Dr. André Rossanno</div>
+  </div>
+  <div class="nstrip" aria-label="Método N1 a N7 neste módulo">
+    <div><b>N1</b>Âncora: S ↔ x′ · D ↔ y</div>
+    <div><b>N2</b>Cores fixas: verde · amarelo · vermelho</div>
+    <div><b>N3</b>Palácio: Casa do Átrio Direito</div>
+    <div><b>N4</b>Arena com feedback comentado</div>
+    <div><b>N5</b>Intercalação: FA, IT, tamponamento</div>
+    <div><b>N6</b>Mnemônico: SeXta e Dia de Yoga</div>
+    <div><b>N7</b>Mesmo conceito em traçado, caso e questão</div>
+  </div>
+</section>
+
+<section id="aquisicao">
+  <div class="sechead"><span class="num">01</span><h2>Como adquirir o sinal</h2><span class="ntag">N1 · N2</span></div>
+  <div class="card">
+    <div class="grid2">
+      <div>
+        <ol class="steps">
+          <li><span><b>Paciente a 45°</b>, cabeça levemente rodada para o lado oposto. Registre a posição: ela muda a interpretação.</span></li>
+          <li><span><b>Transdutor linear</b> de alta frequência (7–12 MHz), corte transversal no pescoço.</span></li>
+          <li><span><b>Identifique a VJI ao lado da carótida</b>: a veia é compressível e varia com a respiração; a artéria é redonda e pulsátil.</span></li>
+          <li><span><b>Doppler pulsado no centro do vaso</b>, em corte longitudinal, com o menor ângulo possível.</span></li>
+          <li><span><b>Escala baixa e filtro de parede baixo</b>: o fluxo venoso é lento e desaparece com ajustes de artéria.</span></li>
+          <li><span><b>Ligue o ECG</b> no aparelho sempre que possível: é ele que diz o que é sístole e o que é diástole.</span></li>
+        </ol>
+        <div class="mental">Você é um repórter com o microfone (o volume de amostra) no meio da rua (o centro da veia). Encostado na calçada (a parede), só capta ruído.</div>
+      </div>
+      <div class="neck">
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+          <filter id="spk" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .78  0 0 0 0 .80  0 0 0 0 .82  1.25 0 0 0 -.42"/></filter>
+          <linearGradient id="depth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient>
+        </defs></svg>
+
+        <div class="usfig">
+          <div class="ushead"><span>A · CORTE TRANSVERSAL</span><span>linear 7–12 MHz</span></div>
+          <svg viewBox="0 0 320 190" role="img" aria-label="Corte transversal do pescoço: veia jugular interna oval e lateral, artéria carótida comum redonda e medial, abaixo do esternocleidomastoideo">
+            <rect width="320" height="190" fill="#14181c"/>
+            <rect width="320" height="190" fill="#fff" filter="url(#spk)"/>
+            <rect width="320" height="190" fill="url(#depth)"/>
+            <rect x="0" y="0" width="320" height="6" fill="#d9e2ea" opacity=".85"/>
+            <path d="M0 30 Q160 18 320 34 L320 58 Q160 50 0 60Z" fill="#fff" opacity=".13"/>
+            <g stroke="#fff" opacity=".18"><path d="M10 40 Q160 30 310 44"/><path d="M10 48 Q160 38 310 50"/></g>
+            <text x="300" y="47" text-anchor="end" fill="#d0dbe4" font-family="IBM Plex Mono" font-size="10">ECM</text>
+            <g id="ijvT" class="ijvT">
+              <ellipse cx="112" cy="98" rx="50" ry="27" fill="#030405"/>
+              <ellipse cx="112" cy="98" rx="50" ry="27" fill="none" stroke="#9aa7b2" stroke-width="1.2"/>
+            </g>
+            <circle cx="214" cy="116" r="23" fill="#030405" stroke="#f1f5f8" stroke-width="3"/>
+            <text x="112" y="102" text-anchor="middle" fill="#7fb8ff" font-family="Nunito" font-weight="900" font-size="15" id="ijvLabel">VJI</text>
+            <text x="214" y="120" text-anchor="middle" fill="#ff8f8f" font-family="Nunito" font-weight="900" font-size="13">ACC</text>
+            <text x="10" y="180" fill="#9fb6c6" font-family="IBM Plex Mono" font-size="10">◂ lateral</text>
+            <text x="310" y="180" text-anchor="end" fill="#9fb6c6" font-family="IBM Plex Mono" font-size="10">medial ▸</text>
+          </svg>
+          <div class="usbar"><button type="button" class="usbtn" id="compBtn">Comprimir com o transdutor</button><span id="compMsg">Veia oval, lateral e mais superficial; artéria redonda, de parede espessa.</span></div>
+        </div>
+
+        <div class="usfig">
+          <div class="ushead"><span>B · LONGITUDINAL + DOPPLER PULSADO</span><span id="usScale">escala ±20</span></div>
+          <svg viewBox="0 0 320 250" role="img" aria-label="Corte longitudinal da veia jugular interna com cursor de Doppler, volume de amostra e espectro de fluxo com ondas S, D e reversão A">
+            <rect width="320" height="120" fill="#14181c"/>
+            <rect width="320" height="120" fill="#fff" filter="url(#spk)"/>
+            <rect width="320" height="120" fill="url(#depth)"/>
+            <rect x="0" y="0" width="320" height="5" fill="#d9e2ea" opacity=".85"/>
+            <path d="M0 44 Q80 40 160 43 T320 42 L320 92 Q240 95 160 92 T0 94Z" fill="#030405"/>
+            <path d="M0 44 Q80 40 160 43 T320 42" fill="none" stroke="#b7c3cc" stroke-width="1.6"/>
+            <path d="M0 94 Q80 96 160 92 T320 92" fill="none" stroke="#b7c3cc" stroke-width="1.6"/>
+            <text x="12" y="74" fill="#7fb8ff" font-family="Nunito" font-weight="900" font-size="14">VJI</text>
+            <text x="308" y="112" text-anchor="end" fill="#9fb6c6" font-family="IBM Plex Mono" font-size="9.5">fluxo → ao coração</text>
+            <line id="cursor" x1="236" y1="6" x2="170" y2="68" stroke="#ffd36b" stroke-width="1.4" stroke-dasharray="4 3"/>
+            <g id="gate" stroke="#ffd36b" stroke-width="3" stroke-linecap="round"><line id="g1" x1="0" y1="0" x2="0" y2="0"/><line id="g2" x1="0" y1="0" x2="0" y2="0"/></g>
+            <text x="246" y="20" fill="#ffd36b" font-family="IBM Plex Mono" font-size="10">θ ≤ 60°</text>
+            <rect x="0" y="122" width="320" height="128" fill="#020406"/>
+            <path id="usEcg" fill="none" stroke="#75e9bc" stroke-width="1.3"/>
+            <line x1="8" y1="200" x2="312" y2="200" stroke="#7f8e99" stroke-width="1"/>
+            <path id="usSpec" fill="rgba(255,211,107,.35)" stroke="#ffd36b" stroke-width="1.4"/>
+            <g id="usLabels" font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#ffd36b" text-anchor="middle"></g>
+            <text x="8" y="246" fill="#9fb6c6" font-family="IBM Plex Mono" font-size="9.5">↑ em direção ao coração · ↓ retrógrado</text>
+          </svg>
+          <div class="usctl">
+            <div class="seg" data-k="gate"><span>Volume</span><button type="button" data-v="centro" class="on">no centro</button><button type="button" data-v="parede">na parede</button></div>
+            <div class="seg" data-k="escala"><span>Escala</span><button type="button" data-v="baixa" class="on">baixa</button><button type="button" data-v="alta">alta</button></div>
+            <div class="seg" data-k="filtro"><span>Filtro</span><button type="button" data-v="baixo" class="on">baixo</button><button type="button" data-v="alto">alto</button></div>
+          </div>
+          <div class="usmsg ok" id="usMsg" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+    <div class="trap" style="margin-top:12px"><b>Pegadinha:</b> sem ECG, é fácil chamar de S o que é D. Use a onda R como relógio: S vem logo após o QRS; D vem depois da onda T.</div>
+    <div class="synth">Paciente a 45°, linear, Doppler pulsado no centro da VJI, escala e filtro baixos, ECG ligado.</div>
+  </div>
+</section>
+
+<section id="monitor">
+  <div class="sechead"><span class="num">02</span><h2>Monitor sincronizado</h2><span class="ntag">N2 · N7</span></div>
+  <div class="sim">
+    <aside class="side">
+      <h3>Morfologia</h3>
+      <div class="patterns" id="patterns"></div>
+      <p style="font-size:12px;color:#9fb6c6;margin:10px 0 0">As sete morfologias são exemplos distintos, não estágios obrigatórios de congestão.</p>
+    </aside>
+    <div class="monitor">
+      <div class="mhead"><div><div class="kicker" style="font-size:11px">ECG · pressão AD · fluxo VJI</div><h3 id="selectedTitle">S &gt; D</h3></div><span class="live" id="live">Em movimento</span></div>
+      <canvas id="wave" tabindex="0" aria-label="Traçados sincronizados do ECG, pressão atrial direita e velocidade de fluxo jugular. Espaço pausa; setas avançam a fase."></canvas>
+      <div class="legend"><span><i class="dot" style="background:#75e9bc"></i>ECG</span><span><i class="dot" style="background:#ff8c94"></i>Pressão AD</span><span><i class="dot" style="background:#ffd36b"></i>Fluxo VJI</span><span id="ghostLeg" style="display:none"><i class="dot" style="background:#9fd0ff"></i>Comparação</span><span>↑ em direção ao coração · ↓ retrógrado</span></div>
+      <div class="controls">
+        <button class="primary" id="play">Pausar</button>
+        <button id="reset">Reiniciar</button>
+        <label class="range">FC <input id="hr" type="range" min="45" max="120" value="70"><span id="hrVal">70 bpm</span></label>
+        <label>Velocidade <select id="speed"><option value=".25">0,25×</option><option value=".5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+      </div>
+      <div class="controls">
+        <label>Ritmo <select id="rhythm"><option value="sinus">Sinusal</option><option value="fa">Fibrilação atrial</option></select></label>
+        <label>Comparar com <select id="compare"><option value="-1">nenhum</option></select></label>
+        <label class="range">Ciclo <input id="scrub" type="range" min="0" max="1000" value="0"><span id="cycleVal">0%</span></label>
+        <button id="step">Avançar fase ▸</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3>Explore o ciclo cardíaco</h3>
+    <div class="phasebar" id="phases"></div>
+    <div class="phasebox" aria-live="polite">
+      <div><h4 id="phaseTitle">Onda a</h4><p id="phasePressure"></p></div>
+      <div><h4>O que aparece no Doppler?</h4><p id="phaseFlow"></p></div>
+    </div>
+  </div>
+
+  <div class="card interp" style="margin-top:14px">
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between">
+      <h3 style="margin:0">Interpretação clínica <span class="badge" id="bandBadge"></span></h3>
+      <label style="font-size:13px;color:var(--muted);font-weight:700">Posição <select id="position" style="padding:6px 8px;border-radius:8px;border:1px solid #c5d3e0"><option value="45">Semissentado (45°)</option><option value="0">Decúbito dorsal (0°)</option></select></label>
+    </div>
+    <p class="main" id="interpretation"></p>
+    <p class="muted" id="detail"></p>
+    <div class="trap" id="posNote"></div>
+    <div class="danger" id="faNote" style="display:none;margin-top:10px"></div>
+  </div>
+</section>
+
+<section id="escada">
+  <div class="sechead"><span class="num">03</span><h2>Os padrões a 45°: três faixas de cor</h2><span class="ntag">N2 · N5</span></div>
+  <div class="card">
+    <p>Com o paciente semissentado, organize os sete padrões em três faixas. Toque em um padrão para vê-lo no monitor.</p>
+    <div class="bands" id="bands"></div>
+    <div class="trap" style="margin-top:12px"><b>A posição importa:</b> S &gt; D pode ser normal em decúbito dorsal. O padrão reflete transmissão da pressão atrial, não mede volemia diretamente.</div>
+    <div class="synth">Verde: pouca transmissão. Amarelo: transmissão da pressão do AD. Vermelho: suspeita de alteração hemodinâmica direita.</div>
+  </div>
+</section>
+
+<section id="plr">
+  <div class="sechead"><span class="num">04</span><h2>Elevação passiva das pernas com VTI e fluxo jugular</h2><span class="ntag">N4 · N7</span></div>
+  <div class="card">
+    <p><b>Objetivo:</b> avaliar duas perguntas diferentes ao mesmo tempo. O VTI da via de saída do VE pergunta se o débito sobe com mais pré-carga (<b>responsividade</b>). O fluxo jugular pergunta se o coração direito aguenta essa pré-carga (<b>tolerância</b>).</p>
+    <div class="plrsteps">
+      <div><b>1 · Basal</b><br>VTI da VSVE e fluxo da VJI registrados por 15–30 s.</div>
+      <div><b>2 · PLR</b><br>Tronco de 45° para horizontal e pernas a 45°. Aguarde 30–90 s pelo efeito hemodinâmico.</div>
+      <div><b>3 · Reavaliação</b><br>Repita VTI e Doppler da VJI no mesmo local e com os mesmos ajustes.</div>
+    </div>
+    <div class="calc">
+      <label>VTI basal (cm)<input id="vtiB" type="number" step="0.1" min="1" value="16"></label>
+      <label>VTI no PLR (cm)<input id="vtiP" type="number" step="0.1" min="1" value="18"></label>
+      <label>Fluxo da VJI no PLR<select id="jv"><option value="estavel">Sem mudança (estável)</option><option value="piora">Piora (S=D, S&lt;D, D monofásico ou reversão)</option></select></label>
+      <div><div style="font-size:13px;font-weight:700;color:var(--muted)">ΔVTI</div><div class="delta" id="delta">+12,5%</div></div>
+    </div>
+    <div class="plrhead"><div></div><div style="background:var(--green-s);color:var(--green)">VTI ↑ ≥ 10%</div><div style="background:var(--red-s);color:var(--red)">VTI ↑ &lt; 10%</div></div>
+    <div class="matrix">
+      <div class="rowh">Fluxo VJI sem mudança</div>
+      <div class="mx q0" id="mx0"><b>Responsividade com aparente tolerância</b>✓</div>
+      <div class="mx q2" id="mx2"><b>Responsividade não demonstrada</b>＝</div>
+      <div class="rowh">Fluxo VJI piora</div>
+      <div class="mx q1" id="mx1"><b>Responsividade com possível menor tolerância</b>⚠</div>
+      <div class="mx q3" id="mx3"><b>Baixa responsividade e possível intolerância volêmica</b>✕</div>
+    </div>
+    <p id="plrText" style="margin-top:12px;font-weight:700"></p>
+    <div class="trap"><b>Pegadinha:</b> responsivo não significa "precisa de volume". Responsividade é uma propriedade fisiológica; a indicação depende de hipoperfusão, risco de congestão e do restante do exame (função do VD, VExUS, ultrassom pulmonar).</div>
+    <div class="synth">VTI responde "o débito sobe?"; a jugular responde "o coração direito aguenta?".</div>
+  </div>
+</section>
+
+<section id="palacio">
+  <div class="sechead"><span class="num">05</span><h2>Palácio da Memória: a Casa do Átrio Direito</h2><span class="ntag">N3 · N6</span></div>
+  <div class="card">
+    <p>Percorra a casa na ordem do ciclo. Cada cômodo é uma onda; o botão leva o monitor exatamente para aquela fase.</p>
+    <div class="house" id="house"></div>
+    <div class="mnemo">
+      <div style="background:var(--blue-s);color:#0b4c61"><div class="big">S · X</div><b>Na <u>S</u>e<u>X</u>ta, o elevador desce.</b><br>Sístole: os folhetos fechados se cruzam como um X, o piso do átrio desce e suga o sangue da jugular.</div>
+      <div style="background:var(--green-s);color:#164d31"><div class="big">D · Y</div><b>No <u>D</u>ia de <u>Y</u>oga, a porta abre.</b><br>Diástole: os folhetos se abrem como um Y, o átrio despeja no VD e a jugular corre de novo.</div>
+    </div>
+    <div class="synth">S anda com x′ (tricúspide fechada); D anda com y (tricúspide aberta).</div>
+  </div>
+</section>
+
+<section id="pegadinhas">
+  <div class="sechead"><span class="num">06</span><h2>Pegadinhas</h2><span class="ntag">N4 · N5</span></div>
+  <div class="traps" id="traps"></div>
+</section>
+
+<section id="casos">
+  <div class="sechead"><span class="num">07</span><h2>O paciente chegou…</h2><span class="ntag">N5 · N6 · N7</span></div>
+  <div id="cases"></div>
+</section>
+
+<section id="arena">
+  <div class="sechead"><span class="num">08</span><h2>Arena de questões</h2><span class="ntag">N4</span></div>
+  <div class="counter">
+    <div class="stat"><b id="qAns">0/0</b>respondidas</div>
+    <div class="stat"><b id="qPct">–</b>acerto na 1ª tentativa</div>
+    <button class="btn ghost" id="onlyWrong" style="background:transparent;color:#9fd0e6;border-color:#3a6488">Mostrar só as que errei</button>
+    <button class="btn ghost" id="resetQuiz" style="background:transparent;color:#9fd0e6;border-color:#3a6488">Zerar arena</button>
+  </div>
+  <div id="quiz"></div>
+</section>
+
+<section id="flash">
+  <div class="sechead"><span class="num">09</span><h2>Flashcards de revisão rápida</h2><span class="ntag">N4</span></div>
+  <div class="filters" id="fFilters"></div>
+  <div class="mfc-grid" id="fGrid"></div>
+</section>
+
+<section id="revisao">
+  <div class="sechead"><span class="num">10</span><h2>Revisão de 60 segundos</h2><span class="ntag">N4 · N7</span></div>
+  <div class="card r60">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+      <h3 style="margin:0">Leia em voz alta antes do cronômetro zerar</h3>
+      <div style="display:flex;gap:10px;align-items:center"><span class="timer" id="timer">60</span><button class="btn" id="timerBtn">Iniciar</button></div>
+    </div>
+    <ol>
+      <li><b>S ↔ x′</b>: sístole, tricúspide fechada, o anel desce e o átrio suga.</li>
+      <li><b>D ↔ y</b>: diástole, tricúspide aberta, o átrio esvazia.</li>
+      <li><b>Reversão A</b>: contração atrial empurra para trás; some na FA.</li>
+      <li><b>Onda v</b> freia o fluxo entre S e D.</li>
+      <li><b>A 45°</b>: verde (contínuo/fusionado), amarelo (S&gt;D, S=D), vermelho (S&lt;D, D monofásico, reversão).</li>
+      <li><b>Em decúbito dorsal</b>, S &gt; D pode ser normal.</li>
+      <li><b>Reversão sistólica</b>: pense em IT importante, HP grave, disfunção do VD.</li>
+      <li><b>PLR</b>: VTI ↑ ≥ 10% = responsividade; a jugular informa a tolerância.</li>
+      <li><b>Nunca</b>: o padrão jugular sozinho não mede volemia.</li>
+    </ol>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>Hipocampo · revisão espaçada</h3>
+    <p class="muted" style="font-size:14px">Marque o que já fez. Fica salvo neste navegador.</p>
+    <div class="spaced" id="spaced"></div>
+    <div class="qactions"><button class="btn ghost" id="resetSpaced">Zerar checklist</button></div>
+  </div>
+</section>
+
+<section id="limites">
+  <div class="card limits">
+    <h3>Limites do simulador</h3>
+    <p>Traçados esquemáticos, com amplitude e tempo relativos, sem valores calibrados de PVC ou velocidade. As curvas ensinam relações qualitativas; não são calculadas por um modelo circulatório validado. Pressão e velocidade são grandezas diferentes. O padrão depende da posição, do local de amostragem, do ritmo, da respiração e da função cardíaca direita. Na FA real, os ciclos têm duração irregular; aqui o ciclo é fixo para facilitar a leitura.</p>
+    <div class="refs"><b>Referências</b>
+      <ul style="margin:6px 0 0;padding-left:20px;font-size:14px">
+        <li>Kenny JÉS et al. Jugular venous Doppler ultrasound. Ther Adv Pulm Crit Care Med. 2025;20. <a href="https://doi.org/10.1177/29768675251359700">doi:10.1177/29768675251359700</a></li>
+        <li>Ranganathan N, Sivaciyan V. Jugular venous pulse descent patterns. CJC Open. 2023. <a href="https://doi.org/10.1016/j.cjco.2022.11.016">doi:10.1016/j.cjco.2022.11.016</a></li>
+        <li>Estudo piloto de Doppler venoso-arterial, 2024. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11188059/">PMC11188059</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="sign">Dr. André Rossanno</div>
+  <div>© 2026 Dr. André Rossanno | Material educacional — uso comercial proibido</div>
+  <div>Licença CC BY-NC-ND 4.0 · memoriapotencial.com.br</div>
+</footer>
+
+<script>
+'use strict';
+/* Atlas Mental · Doppler VJI · © 2026 Dr. André Rossanno · CC BY-NC-ND 4.0 */
+const $=id=>document.getElementById(id);
+const KEY='atlasHemo_doppler_vji_v1';
+let store={};try{store=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){store={}}
+store.quiz=store.quiz||{};store.spaced=store.spaced||{};store.seen=store.seen||{};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}
+
+/* ---------- DADOS: morfologias ---------- */
+const BAND={g:{c:'#4fd18b',l:'Pouca transmissão',cls:'b-green'},y:{c:'#ffd36b',l:'Transmissão da pressão do AD',cls:'b-amber'},r:{c:'#ff7a7a',l:'Suspeita de alteração direita',cls:'b-red'}};
+const patterns=[
+{n:'Contínuo',sub:'Sem S/D definidos',band:'g',s:0,d:0,base:.34,v:.10,x:.18,y:.19,a:.10,desc:'Pouca transmissão da pulsatilidade atrial ao local de amostragem.',detail:'Em posição semissentada é compatível com pressão venosa direita relativamente baixa. Não comprova hipovolemia e não prediz, sozinho, resposta a volume.'},
+{n:'Pulsátil fusionado',sub:'S e D unidos',band:'g',s:.43,d:.40,base:.11,v:.16,x:.27,y:.27,a:.10,desc:'Ondas sistólica e diastólica parcialmente fusionadas.',detail:'O fluxo permanece anterógrado entre os picos; a onda v não os separa completamente. A 45°, sugere pressão venosa relativamente baixa.'},
+{n:'S > D',sub:'Predomínio sistólico',band:'y',s:.94,d:.54,base:.01,v:.66,x:.15,y:.38,a:.20,desc:'Predomínio do fluxo sistólico anterógrado.',detail:'Descenso x′ mais proeminente que y. Em decúbito dorsal é o padrão fisiológico; a 45°, a separação nítida das ondas pode indicar maior pressão de enchimento.'},
+{n:'S = D',sub:'Picos equivalentes',band:'y',s:.70,d:.70,base:.01,v:.70,x:.32,y:.30,a:.18,desc:'Equilíbrio entre os componentes sistólico e diastólico.',detail:'Pode refletir alteração da hemodinâmica direita e aumento da pressão venosa; considere função do VD, valvopatias e contexto pós-operatório.'},
+{n:'S < D',sub:'Predomínio diastólico',band:'r',s:.36,d:.89,base:.01,v:.78,x:.56,y:.30,a:.18,desc:'Predomínio diastólico, com menor onda sistólica.',detail:'Descenso x′ atenuado: suspeita de congestão venosa, disfunção do VD ou regurgitação tricúspide. Na FA, a perda do relaxamento atrial também reduz S.'},
+{n:'D monofásico',sub:'S ausente',band:'r',s:0,d:.9,base:0,v:.82,x:.80,y:.30,a:.18,desc:'A onda diastólica anterógrada predomina isoladamente.',detail:'A onda S não aparece, mas não há componente sistólico retrógrado. Forte suspeita de pressão direita elevada.'},
+{n:'Reversão de S',sub:'Fluxo sistólico retrógrado',band:'r',s:-.59,d:.86,base:0,v:.94,x:.81,y:.35,a:.18,desc:'Durante a sístole, o fluxo se afasta do átrio direito.',detail:'Investigue regurgitação tricúspide importante, hipertensão pulmonar grave ou disfunção do VD. Dissociação AV também pode produzir fluxo retrógrado irregular.'}
+];
+const phases=[
+{t:.125,short:'a',name:'Onda a · contração atrial',p:'A contração atrial direita eleva transitoriamente a pressão do átrio direito.',f:'O fluxo anterógrado desacelera e pode surgir uma breve reversão (onda A retrógrada).',fa:'Na FA não há contração atrial organizada: sem onda a e sem reversão A.'},
+{t:.195,short:'x',name:'Descenso x · relaxamento atrial',p:'O relaxamento do átrio reduz sua pressão antes da sístole ventricular.',f:'Favorece o fluxo em direção ao átrio, compondo o início do fluxo sistólico.',fa:'Na FA não há relaxamento atrial organizado: o descenso x praticamente desaparece.'},
+{t:.265,short:'c',name:'Onda c · início da sístole',p:'O fechamento e o abaulamento da tricúspide podem produzir uma pequena elevação da pressão atrial.',f:'Pode haver breve alteração no fluxo; a onda c nem sempre é identificável.'},
+{t:.365,short:'x′ / S',name:'Descenso x′ · sístole ventricular',p:'A descida do anel tricúspide em direção ao ápice aumenta a capacidade atrial e reduz a pressão do AD, se a tricúspide é competente.',f:'O gradiente favorável gera a onda S anterógrada. O pico de velocidade ocorre durante a queda da pressão, não necessariamente no seu ponto mínimo.'},
+{t:.59,short:'v',name:'Onda v · enchimento atrial',p:'Com a tricúspide fechada, o retorno venoso eleva progressivamente a pressão atrial direita.',f:'O aumento da pressão atrial desacelera o fluxo jugular entre S e D.'},
+{t:.715,short:'y / D',name:'Descenso y · enchimento ventricular inicial',p:'Após a abertura da tricúspide, o AD esvazia-se para o VD e a pressão atrial cai.',f:'A queda da pressão favorece a onda D anterógrada.'},
+{t:.9,short:'Diástase',name:'Diástase · enchimento lento',p:'À medida que o gradiente entre AD e VD diminui, o enchimento torna-se mais lento.',f:'O fluxo retorna a um nível intermediário até a próxima contração atrial.'}
+];
+let active=2,running=true,phase=.365,last=null,speed=1,bpm=70,lastPhase=-1,rhythm='sinus',cmp=-1;
+
+/* ---------- MODELO ---------- */
+const g=(x,m,s)=>Math.exp(-.5*((x-m)/s)**2);
+function vel(t,p,i,r){r=r||rhythm;const fa=r==='fa';
+  if(i===0)return .34+.034*Math.sin(t*4*Math.PI);
+  if(i===1)return .12+(fa?.30:.43)*g(t,.37,.13)+.40*g(t,.72,.14)+.15*g(t,.55,.20);
+  let s=p.s;if(fa&&s>0)s*=.55;
+  return p.base+s*g(t,.365,i===6?.105:.075)+p.d*g(t,.715,.065)-(fa?0:p.a)*g(t,.125,.027)}
+function interp(t,pts){for(let j=1;j<pts.length;j++){if(t<=pts[j][0]){const[a,b]=pts[j-1],[c,d]=pts[j];let q=(t-a)/(c-a);q=q*q*(3-2*q);return b+(d-b)*q}}return pts[pts.length-1][1]}
+function pressure(t,p,i,r){r=r||rhythm;const fa=r==='fa';
+  if(i===6){return fa?interp(t,[[0,.50],[.125,.50],[.195,.49],[.265,.70],[.48,.94],[.61,.99],[.80,.36],[1,.50]]):interp(t,[[0,.48],[.125,.70],[.195,.50],[.265,.70],[.48,.94],[.61,.99],[.80,.35],[1,.48]])}
+  const base=i<2?.30:.42,a=i<2?.13:.24,f=i<2?.44:p.v,y=i<2?.25:p.y,c=i<2?.42:[0,0,.78,.72,.74,.80][i];
+  let lo=i<2?.15:p.x;
+  if(fa){lo=Math.min(c-.05,lo+.14);return interp(t,[[0,base],[.125,base],[.195,base-.01],[.265,c],[.49,lo],[.62,f],[.80,y],[1,base]])}
+  return interp(t,[[0,base],[.125,base+a],[.195,base-.06],[.265,c],[.49,lo],[.62,f],[.80,y],[1,base]])}
+function ecg(t,r){r=r||rhythm;const qrs=-.13*g(t,.221,.009)+.91*g(t,.24,.008)-.26*g(t,.258,.011)+.26*g(t,.53,.052);
+  if(r==='fa')return qrs+.035*Math.sin(t*2*Math.PI*23)+.02*Math.sin(t*2*Math.PI*37+1);
+  return .18*g(t,.08,.025)+qrs}
+
+/* ---------- AQUISIÇÃO (tela de ultrassom) ---------- */
+const acq={gate:'centro',escala:'baixa',filtro:'baixo',off:0,last:null};
+function acqDraw(){
+  const gx=acq.gate==='centro'?170:177,gy=acq.gate==='centro'?68:47;
+  $('cursor').setAttribute('x2',gx);$('cursor').setAttribute('y2',gy);
+  const ang=Math.atan2(gy-6,gx-236),px=-Math.sin(ang)*7,py=Math.cos(ang)*7,dx=Math.cos(ang)*4,dy=Math.sin(ang)*4;
+  [['g1',-1],['g2',1]].forEach(function(a){const l=$(a[0]),s=a[1],cx=gx+dx*s,cy=gy+dy*s;l.setAttribute('x1',cx-px);l.setAttribute('y1',cy-py);l.setAttribute('x2',cx+px);l.setAttribute('y2',cy+py)});
+  const X0=10,X1=310,base=200,amp=acq.escala==='baixa'?50:17,N=240,off=acq.off%1;let d='M'+X0+','+base,e='';
+  for(let j=0;j<=N;j++){const t=(j/N*2+off)%1,x=(X0+j*(X1-X0)/N).toFixed(1);let v=vel(t,patterns[2],2,'sinus');
+    if(acq.filtro==='alto'&&Math.abs(v)<.3)v=0;
+    if(acq.gate==='parede')v=v*.3+(Math.random()-.5)*.22;
+    d+=' L'+x+','+(base-v*amp).toFixed(1);e+=(j?' L':'M')+x+','+(134-ecg(t,'sinus')*11).toFixed(1)}
+  $('usSpec').setAttribute('d',d+' L'+X1+','+base+' Z');$('usEcg').setAttribute('d',e);
+  const lb=$('usLabels');while(lb.firstChild)lb.removeChild(lb.firstChild);
+  if(acq.gate==='centro'){const marks=[[.365,'S',-8],[.715,'D',-8]];if(acq.filtro==='baixo')marks.push([.125,'A',16]);
+    for(let c=0;c<3;c++)marks.forEach(function(m){const pos=c+m[0]-off;if(pos<.04||pos>1.96)return;
+      const x=X0+pos/2*(X1-X0),v=vel(m[0],patterns[2],2,'sinus');const el=document.createElementNS('http://www.w3.org/2000/svg','text');
+      el.setAttribute('x',x.toFixed(1));el.setAttribute('y',(base-v*amp+m[2]).toFixed(1));el.textContent=m[1];lb.appendChild(el)})}
+  $('usScale').textContent='escala '+acq.escala+' · filtro '+acq.filtro;
+  const msg=[];
+  if(acq.gate==='parede')msg.push('Volume na parede: sinal fraco e ruidoso, com artefato de movimento da parede. Volte ao centro da veia.');
+  if(acq.escala==='alta')msg.push('Escala alta: as ondas ficam achatadas e S e D se confundem.');
+  if(acq.filtro==='alto')msg.push('Filtro alto: as velocidades lentas são apagadas. Somem a reversão A e o fluxo entre as ondas.');
+  const m=$('usMsg');m.className='usmsg '+(msg.length?'bad':'ok');m.textContent=msg.length?msg.join(' '):'Sinal ideal: volume no centro, escala e filtro baixos. S, D e a pequena reversão A aparecem nítidas.'}
+function acqTick(now){try{if(acq.last!==null&&!document.body.classList.contains('reduz')&&now-acq.last>33){acq.off+=(now-acq.last)/1000*bpm/60*.6;acqDraw();acq.last=now}else if(acq.last===null)acq.last=now}catch(err){}
+  if(document.body.classList.contains('reduz'))acq.last=now;requestAnimationFrame(acqTick)}
+document.querySelectorAll('.usctl .seg').forEach(sg=>sg.querySelectorAll('button').forEach(b=>b.onclick=()=>{acq[sg.dataset.k]=b.dataset.v;sg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));acqDraw()}));
+$('compBtn').onclick=()=>{const c=$('ijvT').classList.toggle('comp');$('ijvLabel').style.opacity=c?0:1;
+  $('compBtn').textContent=c?'Soltar a compressão':'Comprimir com o transdutor';
+  $('compMsg').textContent=c?'A VJI colapsa com pressão leve; a carótida continua redonda e pulsátil. É assim que você confirma qual é a veia.':'Veia oval, lateral e mais superficial; artéria redonda, de parede espessa.'};
+
+/* ---------- MINIATURAS ---------- */
+function mini(c,i){const ctx=c.getContext&&c.getContext('2d');if(!ctx)return;const w=c.width,h=c.height;ctx.clearRect(0,0,w,h);const b=h*.68;
+  ctx.strokeStyle='#486272';ctx.beginPath();ctx.moveTo(0,b);ctx.lineTo(w,b);ctx.stroke();
+  ctx.fillStyle='#ffd36b33';ctx.strokeStyle='#ffd36b';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(0,b);
+  for(let j=0;j<=w;j++){const t=j/w;ctx.lineTo(j,b-vel(t,patterns[i],i,'sinus')*h*.55)}
+  ctx.lineTo(w,b);ctx.closePath();ctx.fill();ctx.stroke()}
+
+patterns.forEach((p,i)=>{
+  const b=document.createElement('button');b.className='pattern';b.type='button';
+  b.innerHTML='<canvas width="80" height="34"></canvas><span style="flex:1"><b></b><small></small></span><i></i>';
+  b.querySelector('b').textContent=p.n;b.querySelector('small').textContent=p.sub;b.querySelector('i').style.background=BAND[p.band].c;
+  b.onclick=()=>select(i);$('patterns').append(b);mini(b.querySelector('canvas'),i);
+  const o=document.createElement('option');o.value=i;o.textContent=p.n;$('compare').append(o)});
+phases.forEach(p=>{const b=document.createElement('button');b.type='button';b.textContent=p.short;b.onclick=()=>{running=false;phase=p.t;lastPhase=-1;updatePlay();render()};$('phases').append(b)});
+
+/* Faixas a 45° */
+[['g','Pressão venosa relativamente baixa',[0,1]],['y','Transmissão da pressão atrial direita',[2,3]],['r','Suspeita de alteração hemodinâmica direita',[4,5,6]]].forEach(([k,t,list])=>{
+  const d=document.createElement('div');d.className='band '+k;
+  d.innerHTML='<h4></h4><div class="chips"></div>';d.querySelector('h4').textContent=t;
+  list.forEach(i=>{const c=document.createElement('button');c.type='button';c.className='chip';c.innerHTML='<canvas width="80" height="34"></canvas><span></span>';c.querySelector('span').textContent=patterns[i].n;c.onclick=()=>{select(i);goMonitor()};d.querySelector('.chips').append(c);mini(c.querySelector('canvas'),i)});
+  $('bands').append(d)});
+
+function goMonitor(){const el=$('monitor');if(el&&el.scrollIntoView)el.scrollIntoView({behavior:document.body.classList.contains('reduz')?'auto':'smooth'})}
+
+function select(i){active=i;
+  document.querySelectorAll('.pattern').forEach((b,j)=>{b.classList.toggle('active',j===i);b.setAttribute('aria-pressed',j===i)});
+  const p=patterns[i];$('selectedTitle').textContent=p.n;$('interpretation').textContent=p.desc;$('detail').textContent=p.detail;
+  const bd=$('bandBadge');bd.className='badge '+BAND[p.band].cls;bd.textContent=BAND[p.band].l;
+  position();lastPhase=-1;render()}
+function position(){const sup=$('position').value==='0';
+  $('posNote').innerHTML=sup?'<b>Decúbito dorsal:</b> S &gt; D pode ser normal. Compare traçados sempre na mesma posição e no mesmo local de amostragem.':'<b>A 45°:</b> a perda do fluxo contínuo/fusionado e o surgimento de ondas separadas sugerem maior transmissão da pressão atrial. Isso não estima a pressão absoluta.';
+  const fa=$('faNote');if(rhythm==='fa'){fa.style.display='block';fa.innerHTML='<b>Fibrilação atrial:</b> sem onda a, sem reversão A e com descenso x′ atenuado, a onda S diminui. Um padrão S &lt; D pode ser efeito do ritmo, não apenas de congestão.'}else fa.style.display='none'}
+$('position').onchange=position;
+function updatePlay(){$('play').textContent=running?'Pausar':'Reproduzir';$('live').textContent=running?'Em movimento':'Pausado'}
+$('play').onclick=()=>{running=!running;last=null;updatePlay()};
+$('reset').onclick=()=>{phase=0;lastPhase=-1;render()};
+$('hr').oninput=()=>{bpm=+$('hr').value;$('hrVal').textContent=bpm+' bpm';render()};
+$('speed').onchange=()=>speed=+$('speed').value;
+$('rhythm').onchange=()=>{rhythm=$('rhythm').value;position();lastPhase=-1;render()};
+$('compare').onchange=()=>{cmp=+$('compare').value;$('ghostLeg').style.display=cmp>=0?'inline':'none';render()};
+$('scrub').oninput=()=>{running=false;phase=+$('scrub').value/1000;updatePlay();render()};
+function stepPhase(){running=false;const next=phases.find(p=>p.t>phase+.015);phase=(next||phases[0]).t;updatePlay();render()}
+$('step').onclick=stepPhase;
+
+/* ---------- CANVAS ---------- */
+const canvas=$('wave');const ctx=canvas.getContext?canvas.getContext('2d'):null;let W=0,H=0,L=0,R=0;
+function fit(){const r=canvas.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);W=r.width;H=r.height;
+  if(ctx&&W&&H){canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}L=W<460?49:72;R=W-15;render()}
+if(window.ResizeObserver)new ResizeObserver(fit).observe(canvas);else window.addEventListener('resize',fit);
+const X=t=>L+(R-L)*t;
+function line(x1,y1,x2,y2,col,dash){ctx.beginPath();ctx.setLineDash(dash||[]);ctx.strokeStyle=col;ctx.lineWidth=1;ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([])}
+function txt(s,x,y,color,size,align){ctx.fillStyle=color||'#b2c7d4';ctx.font='600 '+(size||11)+'px "IBM Plex Mono", monospace';ctx.textAlign=align||'left';ctx.fillText(s,x,y)}
+function curve(fn,base,amp,color,fill,dash){
+  if(fill){ctx.beginPath();ctx.moveTo(X(0),base-fn(0)*amp);for(let j=1;j<=400;j++){const t=j/400;ctx.lineTo(X(t),base-fn(t)*amp)}ctx.lineTo(X(1),base);ctx.lineTo(X(0),base);ctx.closePath();
+    const gr=ctx.createLinearGradient(0,base-amp,0,base+amp*.7);gr.addColorStop(0,'#ffd36b66');gr.addColorStop(.65,'#ffd36b18');gr.addColorStop(1,'#ffd36b77');ctx.fillStyle=gr;ctx.fill()}
+  ctx.beginPath();ctx.setLineDash(dash||[]);ctx.moveTo(X(0),base-fn(0)*amp);for(let j=1;j<=400;j++)ctx.lineTo(X(j/400),base-fn(j/400)*amp);
+  ctx.strokeStyle=color;ctx.lineWidth=dash?1.6:2.2;ctx.stroke();ctx.setLineDash([])}
+function updateText(){
+  $('scrub').value=Math.round(phase*1000);$('cycleVal').textContent=Math.round(phase*100)+'%';
+  let ix=0,dist=100;phases.forEach((p,i)=>{const d=Math.abs(p.t-phase);if(d<dist){dist=d;ix=i}});
+  if(ix===lastPhase)return;lastPhase=ix;const q=phases[ix],fa=rhythm==='fa';
+  $('phaseTitle').textContent=q.name;
+  let pr=q.p,fl=q.f;
+  if(fa&&q.fa){pr=q.fa;fl=ix===0?'Sem contração atrial, não há reversão A antes da sístole.':'O fluxo sistólico perde a contribuição do relaxamento atrial e tende a ser menor.'}
+  if(active===5&&ix===3)pr='Neste exemplo, o descenso x′ está ausente ou muito atenuado.';
+  if(active===6&&ix===3)pr='Neste padrão, a pressão atrial sobe durante a sístole (onda v sistólica, ou cv) em vez de apresentar o descenso x′.';
+  if(ix===3)fl=active===0?'Não há onda S separável neste padrão.':active===1?'O componente sistólico está fusionado ao diastólico.':active===5?'Não há onda S anterógrada identificável.':active===6?'Aqui o fluxo sistólico é retrógrado, não uma onda S anterógrada.':(fa?'A onda S existe, mas menor, pela perda do descenso x.':q.f);
+  if(ix===5&&active<2)fl='O componente diastólico não aparece como pico isolado bem definido neste padrão.';
+  $('phasePressure').textContent=pr;$('phaseFlow').textContent=fl;
+  [...$('phases').children].forEach((b,i)=>b.classList.toggle('on',i===ix))}
+function render(){updateText();if(!ctx||!W||!H)return;const p=patterns[active],fa=rhythm==='fa';
+  ctx.clearRect(0,0,W,H);const ec=H*.22,pr=H*.56,vb=H*.80,pa=H*.29,va=H*.19,top=25;
+  ctx.fillStyle='#173f382c';ctx.fillRect(X(.24),top,X(.62)-X(.24),H-top-22);
+  txt('SÍSTOLE',X(.43),15,'#8fc6b7',10,'center');txt('DIÁSTOLE',X(.81),15,'#9cabb9',10,'center');
+  for(let j=0;j<=20;j++){const xx=X(j/20);line(xx,top,xx,H-21,j%5===0?'#294556':'#172e3c')}
+  for(let y=top;y<H-21;y+=16)line(L,y,R,y,'#152b39');
+  line(L,ec,R,ec,'#355261');line(L,pr,R,pr,'#24414c');line(L,vb,R,vb,'#7f8e99');
+  txt('ECG',8,ec-12,'#75e9bc',11);txt('Pressão',8,pr-pa*.48,'#ff8c94',10);txt('AD',8,pr-pa*.48+14,'#ff8c94',10);txt('Fluxo',8,vb-25,'#ffd36b',10);txt('VJI',8,vb-11,'#ffd36b',10);txt('0',L-7,vb+4,'#9eafbb',11,'right');
+  curve(t=>ecg(t),ec,H*.084,'#75e9bc');curve(t=>pressure(t,p,active),pr,pa,'#ff8c94');
+  if(cmp>=0&&cmp!==active)curve(t=>vel(t,patterns[cmp],cmp),vb,va,'#9fd0ff',false,[5,4]);
+  curve(t=>vel(t,p,active),vb,va,'#ffd36b',true);
+  const lab=(t,s,y,col)=>txt(s,X(t),y,col,11,'center');
+  if(!fa)lab(.08,'P',ec-ecg(.08)*H*.084-7,'#75e9bc');else lab(.10,'f',ec-14,'#75e9bc');
+  lab(.24,'R',ec-ecg(.24)*H*.084-7,'#75e9bc');lab(.53,'T',ec-ecg(.53)*H*.084-7,'#75e9bc');
+  if(!fa)lab(.125,'a',pr-pressure(.125,p,active)*pa-7,'#ffb4b8');
+  lab(.265,'c',pr-pressure(.265,p,active)*pa-7,'#ffb4b8');lab(.62,'v',pr-pressure(.62,p,active)*pa-7,'#ffb4b8');
+  if(active!==6){if(!fa)lab(.195,'x',pr-pressure(.195,p,active)*pa+16,'#ffb4b8');lab(.49,active===5?'x′ ausente':'x′',pr-pressure(.49,p,active)*pa+16,'#ffb4b8')}else lab(.43,'v sistólica',pr-pressure(.43,p,active)*pa-8,'#ffb4b8');
+  lab(.80,'y',pr-pressure(.80,p,active)*pa+16,'#ffb4b8');
+  if(active>=2){if(active===5)lab(.365,'S ausente',vb-8,'#ffd36b');else lab(.365,'S',vb-vel(.365,p,active)*va+(active===6?15:-8),'#ffd36b');lab(.715,'D',vb-vel(.715,p,active)*va-8,'#ffd36b');
+    if(!fa)lab(.125,'A',vb-vel(.125,p,active)*va+15,'#ffd36b')}
+  for(const t of[.365,.715])line(X(t),top,X(t),H-21,'#607d826d',[3,5]);
+  const xx=X(phase);line(xx,top,xx,H-21,'#eefbff',[4,3]);
+  [[ec-ecg(phase)*H*.084,'#75e9bc'],[pr-pressure(phase,p,active)*pa,'#ff8c94'],[vb-vel(phase,p,active)*va,'#ffd36b']].forEach(([y,c])=>{ctx.beginPath();ctx.arc(xx,y,4.4,0,Math.PI*2);ctx.fillStyle=c;ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1;ctx.stroke()});
+  txt('0',L,H-6,'#9fb5c3',10);txt((60/bpm).toFixed(2).replace('.',',')+' s',R,H-6,'#9fb5c3',10,'right')}
+function seek(e){phase=Math.max(0,Math.min(1,(e.clientX-canvas.getBoundingClientRect().left-L)/(R-L)));render()}
+canvas.addEventListener('pointerdown',e=>{running=false;updatePlay();try{canvas.setPointerCapture(e.pointerId)}catch(_){}seek(e)});
+canvas.addEventListener('pointermove',e=>{if(canvas.hasPointerCapture&&canvas.hasPointerCapture(e.pointerId))seek(e)});
+canvas.addEventListener('keydown',e=>{if(e.key===' '){e.preventDefault();running=!running;last=null;updatePlay()}else if(e.key==='ArrowRight'){e.preventDefault();stepPhase()}else if(e.key==='ArrowLeft'){e.preventDefault();running=false;const prev=[...phases].reverse().find(p=>p.t<phase-.015);phase=(prev||phases[phases.length-1]).t;updatePlay();render()}});
+function tick(now){if(last!==null&&running){phase=(phase+Math.min(now-last,80)/1000*bpm/60*speed)%1;render()}last=now;requestAnimationFrame(tick)}
+
+/* ---------- PLR ---------- */
+const PLRTXT=['O débito subiu com a pré-carga e o coração direito não deu sinais de sobrecarga. Volume é fisiologicamente possível; decida pelo contexto e reavalie.','O débito subiu, mas a jugular piorou: o VD está recebendo a carga com dificuldade. Se optar por volume, que seja pequeno e com reavaliação estreita.','O débito não subiu o suficiente e a jugular ficou estável. Responsividade não demonstrada: volume dificilmente ajuda.','O débito não subiu e a jugular piorou. Baixa responsividade e possível intolerância: volume tende a congestionar, não a perfundir.'];
+function plr(){const b=parseFloat($('vtiB').value),a=parseFloat($('vtiP').value),j=$('jv').value;
+  [0,1,2,3].forEach(k=>$('mx'+k).classList.remove('hit'));
+  if(!(b>0)||!(a>0)){$('delta').textContent='–';$('plrText').textContent='Preencha os dois VTI.';return}
+  const d=(a-b)/b*100;$('delta').textContent=(d>=0?'+':'')+d.toFixed(1).replace('.',',')+'%';
+  $('delta').style.color=d>=10?'var(--green)':'var(--red)';
+  const q=d>=10?(j==='estavel'?0:1):(j==='estavel'?2:3);$('mx'+q).classList.add('hit');$('plrText').textContent=PLRTXT[q]}
+['vtiB','vtiP','jv'].forEach(id=>{$(id).oninput=plr;$(id).onchange=plr});
+
+/* ---------- PALÁCIO ---------- */
+const ROOMS=[
+{n:'Portão da Jugular',ph:null,s:'Na entrada da casa há uma janela no pescoço. Quanto mais alto o paciente senta, mais alta a janela: a 45°, só pressões maiores chegam até ela e a fazem balançar.',f:'A posição define o que o portão consegue mostrar.'},
+{n:'O Fole',ph:0,s:'No hall, um fole (o átrio) sopra uma vez antes de cada batida. O sopro empurra um pouco de sangue de volta pelo portão: é a pequena reversão A. Na FA, o fole está furado e não sopra.',f:'Onda a → reversão A; ausente na FA.'},
+{n:'O Elevador',ph:3,s:'Na sala principal, o piso é um elevador (o anel tricúspide). Na sístole ele desce em direção ao ápice, o cômodo fica maior e suga o sangue da jugular: a onda S.',f:'Descenso x′ → onda S.'},
+{n:'A Represa',ph:4,s:'Com a porta da tricúspide fechada, a água se acumula na sala. O nível sobe (onda v) e o rio do pescoço desacelera entre S e D.',f:'Onda v → fluxo freia entre S e D.'},
+{n:'A Comporta',ph:5,s:'A porta para o VD se abre como as pernas de um Y. A sala esvazia de uma vez e o rio volta a correr: a onda D.',f:'Descenso y → onda D.'},
+{n:'O Vazamento',ph:3,pat:6,s:'Na última sala, a porta da tricúspide não veda. A cada sístole, o VD jorra água para dentro da casa e o rio do pescoço corre ao contrário: S invertida.',f:'IT importante → reversão sistólica.'}];
+ROOMS.forEach((r,i)=>{const b=document.createElement('div');b.className='room';b.tabIndex=0;b.setAttribute('role','button');
+  b.innerHTML='<span class="rn">Sala '+(i+1)+'</span><b></b><div class="scene"><p></p><div class="safe" style="font-size:13.5px"></div></div>';
+  b.querySelector('b').textContent=r.n;b.querySelector('p').textContent=r.s;b.querySelector('.safe').textContent=r.f;
+  if(r.ph!==null){const go=document.createElement('button');go.className='go';go.type='button';go.textContent='Ver no monitor ▸';go.onclick=e=>{e.stopPropagation();if(r.pat!==undefined)select(r.pat);else if(active>4)select(2);running=false;phase=phases[r.ph].t;lastPhase=-1;updatePlay();render();goMonitor()};b.querySelector('.scene').append(go)}
+  const tg=()=>b.classList.toggle('open');b.onclick=tg;b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tg()}};$('house').append(b)});
+
+/* ---------- PEGADINHAS ---------- */
+const TRAPS=[
+['Posição','S > D em decúbito dorsal não é congestão: é o padrão fisiológico. A leitura de "transmissão" vale para 45°.'],
+['Volemia','Fluxo contínuo a 45° é compatível com pressão venosa baixa, mas não comprova hipovolemia nem garante resposta a volume.'],
+['Ausente × invertida','D monofásico = S ausente (nada abaixo da linha). Reversão de S = S retrógrada (abaixo da linha). São padrões diferentes.'],
+['Tempo','O pico da onda S acontece durante a queda da pressão (x′), não no ponto mais baixo da pressão.'],
+['Ritmo','Na FA somem a onda a e a reversão A, e a onda S diminui. S < D pode ser do ritmo, não só da congestão.'],
+['Causas da reversão','Reversão sistólica não é sinônimo de IT: considere também hipertensão pulmonar grave, disfunção do VD e dissociação AV (ondas a em canhão).'],
+['Grandezas','A curva vermelha é pressão; a amarela é velocidade. Um pico de pressão corresponde a desaceleração do fluxo, não a pico de fluxo.'],
+['PLR','VTI ↑ ≥ 10% indica responsividade, não indicação de volume. Hipertensão intra-abdominal pode tornar o PLR falsamente negativo.'],
+['Comparação','Só compare traçados obtidos na mesma posição, no mesmo ponto da veia e com os mesmos ajustes.'],
+['Tamponamento × constrição','No tamponamento o descenso y some (D atenuado). Na pericardite constritiva o y é proeminente. Não troque um pelo outro.']];
+TRAPS.forEach(([t,s])=>{const d=document.createElement('div');d.className='trap';d.innerHTML='<span></span>';d.querySelector('span').textContent='⚠ '+t.toUpperCase();d.append(document.createTextNode(s));$('traps').append(d)});
+
+/* ---------- CASOS ---------- */
+const CASES=[
+{t:'UTI cardíaca · pós-operatório',s:'Mulher de 64 anos, 2º dia de troca valvar mitral, PAM 62 mmHg em noradrenalina. Semissentada a 45°. O Doppler da VJI mostra fluxo retrógrado em toda a sístole e onda D anterógrada.',q:'Qual a conduta mais coerente com o traçado?',o:['Prova de volume de 500 mL, porque a hipotensão é a prioridade','Investigar regurgitação tricúspide importante e função do VD antes de qualquer volume','Ignorar, pois o fluxo jugular é sempre variável no pós-operatório'],c:1,e:'Reversão sistólica: o VD empurra sangue de volta para a jugular. A primeira pergunta é se há IT importante, hipertensão pulmonar ou disfunção do VD; volume às cegas pode piorar a congestão.',pat:6},
+{t:'Emergência · choque séptico',s:'Homem de 52 anos, pneumonia, lactato 4,1. A 45°, fluxo jugular contínuo. No PLR, o VTI da VSVE vai de 16,0 para 18,0 cm; a jugular permanece contínua.',q:'Como interpretar?',o:['Responsividade com aparente tolerância','Responsividade não demonstrada','Baixa responsividade e possível intolerância'],c:0,e:'ΔVTI = +12,5% (≥ 10%) e jugular estável. O débito responde à pré-carga e o coração direito não dá sinais de sobrecarga. A decisão de dar volume ainda depende da hipoperfusão e do contexto.',pat:0},
+{t:'Enfermaria · IC descompensada',s:'Homem de 71 anos, dispneico. A 45°, S < D. No PLR, o VTI sobe 4% e a jugular passa para D monofásico.',q:'Qual leitura?',o:['Responsivo, pode receber volume','Baixa responsividade e possível intolerância volêmica','O PLR não serve em cardiopatas'],c:1,e:'ΔVTI < 10% e piora do padrão jugular: o débito não sobe e o lado direito mostra sobrecarga com a pré-carga extra. Volume tende a congestionar.',pat:5},
+{t:'Ambulatório · voluntário saudável',s:'Estudante de 22 anos, deitado em decúbito dorsal. Doppler da VJI: S > D, pequena reversão A.',q:'O que você conclui?',o:['Pressão venosa elevada','Padrão compatível com o fisiológico nessa posição','Regurgitação tricúspide incipiente'],c:1,e:'Em decúbito dorsal, S > D com pequena reversão A é o padrão esperado. A leitura de "transmissão aumentada" vale para a posição semissentada.',pat:2},
+{t:'Pronto-socorro · palpitações',s:'Mulher de 69 anos com FA de início recente. Na VJI a 45°: S menor que D, sem reversão A. Sem sinais clínicos de congestão; VD normal no eco à beira-leito.',q:'Qual a explicação mais provável para o S < D?',o:['Congestão venosa grave','Perda da contração e do relaxamento atrial na FA','Reversão sistólica por IT'],c:1,e:'Na FA não há onda a nem descenso x organizados, então a onda S perde força. Antes de chamar de congestão, considere o ritmo e o restante do exame.',pat:4,fa:true},
+{t:'UTI · marcapasso VVI',s:'Homem de 80 anos com marcapasso VVI e dissociação AV. Na VJI aparecem, de forma irregular, grandes ondas retrógradas.',q:'Qual mecanismo explica as reversões?',o:['Átrio contraindo contra a tricúspide fechada (ondas a em canhão)','Hipovolemia','Artefato de filtro de parede alto'],c:0,e:'Na dissociação AV, às vezes o átrio contrai durante a sístole ventricular, com a tricúspide fechada: o sangue volta para a jugular. Por isso o fluxo retrógrado é irregular.',pat:6}];
+function renderCases(){const box=$('cases');box.innerHTML='';CASES.forEach((c,i)=>{const d=document.createElement('div');d.className='qcard';
+  d.innerHTML='<div class="tag"></div><div class="story"></div><div class="q"></div><div class="opts"></div><div class="fb"></div><div class="qactions"></div>';
+  d.querySelector('.tag').textContent='CASO '+(i+1)+' · '+c.t.toUpperCase();d.querySelector('.story').textContent=c.s;d.querySelector('.q').textContent=c.q;
+  const fb=d.querySelector('.fb');
+  c.o.forEach((o,k)=>{const b=document.createElement('button');b.type='button';b.textContent=o;b.onclick=()=>{
+    [...d.querySelectorAll('.opts button')].forEach((x,j)=>{x.disabled=true;if(j===c.c)x.classList.add('correct');else if(j===k)x.classList.add('wrong')});
+    fb.className='fb show '+(k===c.c?'ok':'no');fb.textContent=(k===c.c?'Boa decisão. ':'Aqui está o erro. ')+c.e};d.querySelector('.opts').append(b)});
+  const go=document.createElement('button');go.className='btn';go.type='button';go.textContent='Ver o traçado no monitor';go.onclick=()=>{$('rhythm').value=c.fa?'fa':'sinus';rhythm=$('rhythm').value;select(c.pat);running=true;updatePlay();goMonitor()};
+  const rs=document.createElement('button');rs.className='btn ghost';rs.type='button';rs.textContent='Refazer';rs.onclick=renderCases;
+  d.querySelector('.qactions').append(go,rs);box.append(d)})}
+
+/* ---------- ARENA ---------- */
+const QUIZ=[
+{q:'Qual descenso está principalmente associado à onda S?',o:['x′','y','v'],c:0,e:'A descida do anel tricúspide na sístole reduz a pressão atrial (x′) e gera a onda S.'},
+{q:'Qual descenso acompanha a onda D?',o:['x','x′','y'],c:2,e:'Após a abertura da tricúspide, o AD esvazia (descenso y) e surge a onda D.'},
+{q:'A pequena onda retrógrada logo após a onda P do ECG corresponde a:',o:['Reversão A, pela contração atrial','Reversão sistólica por IT','Onda v'],c:0,e:'A contração atrial empurra brevemente o sangue de volta: reversão A. Ela vem antes do QRS.'},
+{q:'Na fibrilação atrial, espera-se no Doppler da VJI:',o:['Reversão A mais ampla','Ausência de reversão A e onda S menor','Reversão sistólica obrigatória'],c:1,e:'Sem contração e relaxamento atrial organizados, somem a onda a e o descenso x; a onda S diminui.'},
+{q:'S > D em decúbito dorsal significa necessariamente congestão?',o:['Sim','Não','Só se a FC for maior que 100'],c:1,e:'Em decúbito dorsal, S > D é o padrão fisiológico.'},
+{q:'Qual a diferença entre D monofásico e reversão sistólica?',o:['São a mesma morfologia','D monofásico não tem S anterógrada; na reversão, S é retrógrada','D monofásico tem onda S negativa'],c:1,e:'Ausência de fluxo sistólico (D monofásico) e fluxo sistólico retrógrado (reversão) são padrões distintos.'},
+{q:'Reversão sistólica no Doppler da VJI: qual causa investigar primeiro?',o:['Hipovolemia','Regurgitação tricúspide importante','Estenose aórtica'],c:1,e:'IT importante é a causa clássica. Hipertensão pulmonar grave, disfunção do VD e dissociação AV também entram no diferencial.'},
+{q:'Qual ajuste do aparelho é adequado para o fluxo jugular?',o:['Escala alta e filtro alto, para evitar ruído','Escala baixa e filtro de parede baixo','Doppler contínuo encostado na parede'],c:1,e:'O fluxo venoso é lento. Escala e filtro altos apagam o sinal. Use Doppler pulsado no centro da veia.'},
+{q:'No PLR, o VTI vai de 16,0 para 18,0 cm. A variação é:',o:['+2,0%','+12,5%','+11,1%'],c:1,e:'(18 − 16) ÷ 16 = 0,125 → +12,5%. Acima do limiar de 10%.'},
+{q:'VTI sobe 5% no PLR e o fluxo jugular passa a D monofásico. Interpretação:',o:['Responsividade com aparente tolerância','Baixa responsividade e possível intolerância volêmica','Responsividade não demonstrada, sem outras informações'],c:1,e:'ΔVTI < 10% e piora do padrão jugular: o quadrante vermelho da matriz.'},
+{q:'Fluxo contínuo na VJI a 45° indica:',o:['Hipovolemia comprovada','Compatível com pressão venosa relativamente baixa, sem medir volemia','Disfunção do VD'],c:1,e:'Indica pouca transmissão da pressão atrial até o pescoço. Não mede volemia nem garante responsividade.'},
+{q:'O pico da onda S coincide com:',o:['O ponto mínimo da pressão atrial','A fase de queda da pressão (descenso x′)','O pico da onda v'],c:1,e:'A velocidade é máxima enquanto a pressão cai, não necessariamente no seu nadir.'},
+{q:'Entre S e D o fluxo jugular desacelera por causa da:',o:['Onda v (enchimento atrial com tricúspide fechada)','Onda a','Onda c'],c:0,e:'Com a tricúspide fechada, o AD enche e a pressão sobe (onda v), freando o fluxo.'},
+{q:'No tamponamento cardíaco, qual onda tende a desaparecer?',o:['S (x′ abolido)','D (y abolido)','Nenhuma'],c:1,e:'No tamponamento, o enchimento diastólico é limitado: o descenso y some e a onda D se atenua. O x′ costuma estar preservado.'}];
+let onlyWrong=false;
+function quizStats(){const ks=Object.keys(store.quiz);const ok=ks.filter(k=>store.quiz[k].first===true).length;
+  $('qAns').textContent=ks.length+'/'+QUIZ.length;$('qPct').textContent=ks.length?Math.round(ok/ks.length*100)+'%':'–';prog()}
+function renderQuiz(){const box=$('quiz');box.innerHTML='';
+  QUIZ.forEach((q,i)=>{const st=store.quiz[i];if(onlyWrong&&!(st&&st.first===false))return;
+    const d=document.createElement('div');d.className='qcard';
+    d.innerHTML='<div class="tag"></div><div class="q"></div><div class="opts"></div><div class="fb"></div>';
+    d.querySelector('.tag').textContent='QUESTÃO '+(i+1);d.querySelector('.q').textContent=q.q;const fb=d.querySelector('.fb');
+    const show=k=>{[...d.querySelectorAll('.opts button')].forEach((x,j)=>{x.disabled=true;if(j===q.c)x.classList.add('correct');else if(j===k)x.classList.add('wrong')});fb.className='fb show '+(k===q.c?'ok':'no');fb.textContent=(k===q.c?'Correto. ':'Revise. ')+q.e};
+    q.o.forEach((o,k)=>{const b=document.createElement('button');b.type='button';b.textContent=o;b.onclick=()=>{if(!store.quiz[i])store.quiz[i]={first:k===q.c};store.quiz[i].last=k;save();show(k);quizStats()};d.querySelector('.opts').append(b)});
+    if(st&&st.last!==undefined)show(st.last);
+    box.append(d)});
+  if(!box.children.length)box.innerHTML='<div class="card">Nenhuma questão errada na primeira tentativa. 👏</div>';
+  quizStats()}
+$('onlyWrong').onclick=()=>{onlyWrong=!onlyWrong;$('onlyWrong').textContent=onlyWrong?'Mostrar todas':'Mostrar só as que errei';renderQuiz()};
+$('resetQuiz').onclick=()=>{store.quiz={};save();onlyWrong=false;$('onlyWrong').textContent='Mostrar só as que errei';renderQuiz()};
+
+/* ---------- FLASHCARDS ---------- */
+const FLASH=[
+['Fisiologia','Onda S do fluxo jugular corresponde a…','Fluxo sistólico anterógrado durante o descenso x′ (anel tricúspide desce).'],
+['Fisiologia','Onda D corresponde a…','Fluxo diastólico durante o descenso y, após a abertura da tricúspide.'],
+['Fisiologia','O que gera a reversão A?','A contração atrial empurrando sangue de volta para a jugular.'],
+['Fisiologia','O que freia o fluxo entre S e D?','A onda v: enchimento atrial com a tricúspide fechada.'],
+['Fisiologia','Onda c na pressão atrial','Fechamento e abaulamento da tricúspide no início da sístole; nem sempre visível.'],
+['Aquisição','Posição padrão','Paciente a 45° (semissentado).'],
+['Aquisição','Transdutor e modo','Linear 7–12 MHz, Doppler pulsado no centro da VJI.'],
+['Aquisição','Ajustes do Doppler','Escala baixa e filtro de parede baixo; ECG ligado.'],
+['Morfologia','Faixa verde a 45°','Contínuo e pulsátil fusionado: pressão venosa relativamente baixa.'],
+['Morfologia','Faixa amarela a 45°','S > D e S = D: transmissão da pressão atrial direita.'],
+['Morfologia','Faixa vermelha a 45°','S < D, D monofásico e reversão de S: suspeita de alteração hemodinâmica direita.'],
+['Morfologia','Reversão de S: diferencial','IT importante, hipertensão pulmonar grave, disfunção do VD, dissociação AV.'],
+['PLR','Tempo de espera no PLR','30–90 s após elevar as pernas, antes de medir.'],
+['PLR','Limiar de responsividade pelo VTI','Aumento ≥ 10% em relação ao basal.'],
+['PLR','O que a jugular informa no PLR?','A tolerância do coração direito ao aumento de pré-carga.'],
+['PLR','VTI ↑ ≥ 10% + jugular piora','Responsividade com possível menor tolerância.'],
+['Pegadinha','S > D em decúbito dorsal','Pode ser fisiológico.'],
+['Pegadinha','FA e Doppler jugular','Sem onda a, sem reversão A, S menor.'],
+['Pegadinha','Contínuo a 45° = hipovolemia?','Não. Compatível com pressão baixa; não mede volemia.'],
+['Pegadinha','Tamponamento','Descenso y abolido: onda D atenuada.'],
+['Memória','SeXta','Sístole = x′: o elevador desce e suga (onda S).'],
+['Memória','Dia de Yoga','Diástole = y: a porta abre e o átrio despeja (onda D).']];
+let fTag='Todos';
+function renderFlash(){const tags=['Todos',...new Set(FLASH.map(f=>f[0]))];const ff=$('fFilters');ff.innerHTML='';
+  tags.forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.className=t===fTag?'on':'';b.onclick=()=>{fTag=t;renderFlash()};ff.append(b)});
+  const gr=$('fGrid');gr.innerHTML='';FLASH.filter(f=>fTag==='Todos'||f[0]===fTag).forEach(f=>{const d=document.createElement('div');d.className='mfc'+(f[0]==='Pegadinha'?' pg':'');
+    d.innerHTML='<div class="t"></div><div class="fq"></div><div class="fa"></div>';d.querySelector('.t').textContent=f[0];d.querySelector('.fq').textContent=f[1];d.querySelector('.fa').textContent=f[2];gr.append(d)})}
+
+/* ---------- REVISÃO ---------- */
+let tmr=null,tleft=60;
+$('timerBtn').onclick=()=>{if(tmr){clearInterval(tmr);tmr=null;$('timerBtn').textContent='Continuar';return}
+  if(tleft<=0)tleft=60;$('timerBtn').textContent='Pausar';tmr=setInterval(()=>{tleft--;$('timer').textContent=tleft;if(tleft<=0){clearInterval(tmr);tmr=null;$('timerBtn').textContent='Reiniciar';store.r60=true;save();prog()}},1000)};
+const SPACED={'Hoje':['Passar os 7 padrões no monitor, em sinusal e em FA','Responder toda a Arena','Ler as pegadinhas em voz alta'],
+'Amanhã':['Desenhar de memória ECG, pressão AD e fluxo VJI no mesmo ciclo','Explicar SeXta e Dia de Yoga para alguém','Refazer os 6 casos sem olhar a resposta'],
+'Em 7 dias':['Arena: só as que errei','Calculadora do PLR com 3 cenários diferentes','Percorrer a Casa do Átrio Direito de olhos fechados']};
+function renderSpaced(){const box=$('spaced');box.innerHTML='';Object.entries(SPACED).forEach(([k,items])=>{const d=document.createElement('div');d.innerHTML='<h4></h4>';d.querySelector('h4').textContent=k;
+  items.forEach((it,j)=>{const id=k+'|'+j;const l=document.createElement('label');const c=document.createElement('input');c.type='checkbox';c.checked=!!store.spaced[id];c.onchange=()=>{store.spaced[id]=c.checked;save();prog()};l.append(c,document.createTextNode(it));d.append(l)});box.append(d)})}
+$('resetSpaced').onclick=()=>{store.spaced={};save();renderSpaced();prog()};
+
+/* ---------- PROGRESSO / NAV ---------- */
+const SECS=['filosofia','aquisicao','monitor','escada','plr','palacio','pegadinhas','casos','arena','flash','revisao'];
+function prog(){const seen=SECS.filter(s=>store.seen[s]).length/SECS.length;const q=Object.keys(store.quiz).length/QUIZ.length;
+  const sp=Object.values(store.spaced).filter(Boolean).length/9;const pct=Math.round((seen*.4+q*.4+sp*.2)*100);$('progbar').style.width=pct+'%'}
+if(window.IntersectionObserver){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const id=e.target.id;if(!store.seen[id]){store.seen[id]=true;save();prog()}
+  document.querySelectorAll('.navlinks a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id))}})},{rootMargin:'-40% 0px -55% 0px'});
+  SECS.forEach(s=>{const el=$(s);if(el)io.observe(el)})}
+function setReduz(on){document.body.classList.toggle('reduz',on);$('reduz').setAttribute('aria-pressed',on);store.reduz=on;save();if(on){running=false;updatePlay()}}
+$('reduz').onclick=()=>setReduz(!document.body.classList.contains('reduz'));
+
+/* ---------- INIT ---------- */
+[acqDraw,renderCases,renderQuiz,renderFlash,renderSpaced,plr,fit,function(){select(2)}].forEach(function(f){try{f()}catch(err){if(window.console)console.error(err)}});
+if(store.reduz)setReduz(true);
+updatePlay();prog();requestAnimationFrame(tick);requestAnimationFrame(acqTick);
+</script>
+</body>
+</html>
